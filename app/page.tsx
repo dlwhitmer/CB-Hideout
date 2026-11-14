@@ -5,8 +5,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 export default function HomePage() {
-  
-  
   const settings = {
     dots: false,
     infinite: true,
@@ -17,7 +15,6 @@ export default function HomePage() {
     autoplay: true,
     autoplaySpeed: 5000,
   };
-
 
   return (
     <main className="main-page">
@@ -49,7 +46,7 @@ export default function HomePage() {
           </div>
           <div>
             <img
-              src={"./products/Onepiece/banners/onepiece-banner2.webp"}
+              src={"./products/OnePiece/banners/one-piece-banner2.webp"}
               alt="One Piece"
               className="slider-banner"
             />

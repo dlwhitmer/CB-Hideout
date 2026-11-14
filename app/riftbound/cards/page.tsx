@@ -53,7 +53,7 @@ export default async function RiftBoundCardsPage({ searchParams }) {
   );
 
   return (
-    <div className="min-h-screen pt-5 bg-[url('/images/bg-23.webp')] bg-no-repeat bg-[length:100%_100%]">
+    <div className="min-h-screen pt-5 bg-[url('/images/backgrounds/bg-23.webp')] bg-no-repeat bg-[length:100%_100%]">
       <div className="flex justify-center bg-[#fbf2c4] border-6 border-[#e5c185] rounded-3xl w-[275px] mt-5 mx-auto">
         <img
           src="/images/RiftBound-Logo.webp"

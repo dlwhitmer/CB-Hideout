@@ -3,9 +3,9 @@ import { eq } from "drizzle-orm";
 import { db } from "../../../../../lib/db/db";
 import { lorcanaSingles } from "../../../../../lib/db/schema";
 
-async function fetchLorcanaCards(cardName: string) {
+async function fetchLorcanaCards(Name: string) {
   const url = new URL("https://api.lorcana-api.com/cards/fetch");
-  url.searchParams.set("strict", cardName);
+  url.searchParams.set("strict", Name);
 
   const response = await fetch(url.toString(), {
     cache: "no-store",
@@ -26,9 +26,9 @@ async function fetchLorcanaCards(cardName: string) {
 
 export async function POST(request: Request) {
   try {
-    const { uniqueID, Name } = await request.json();
+    const { Unique_ID, Name } = await request.json();
 
-    if (!uniqueID || !Name) {
+    if (!Unique_ID || !Name) {
       return NextResponse.json(
         { success: false, error: "Unique_ID and Name are required." },
         { status: 400 },
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
     const cards = await fetchLorcanaCards(Name);
 
-    const selectedCard = cards.find((card: any) => card.Unique_ID === uniqueID);
+    const selectedCard = cards.find((card: any) => card.Unique_ID === Unique_ID);
 
     if (!selectedCard) {
       return NextResponse.json(
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const existing = await db
       .select()
       .from(lorcanaSingles)
-      .where(eq(lorcanaSingles.UniqueId, selectedCard.Unique_ID))
+      .where(eq(lorcanaSingles.Unique_ID, selectedCard.Unique_ID))
       .limit(1);
 
     if (existing.length > 0) {
@@ -78,21 +78,21 @@ export async function POST(request: Request) {
       Lore: selectedCard.Lore ?? 0,
       Rarity: selectedCard.Rarity ?? "",
       FlavorText: selectedCard.Flavor_Text ?? "",
-      UniqueId: selectedCard.Unique_ID,
+      Unique_ID: selectedCard.Unique_ID,
       CardNum: selectedCard.Card_Num ?? 0,
       BodyText: selectedCard.Body_Text ?? "",
       Willpower: selectedCard.Willpower ?? 0,
       CardVariants: selectedCard.Card_Variants ?? "",
       DateModified: selectedCard.Date_Modified ?? "",
       Strength: selectedCard.Strength ?? 0,
-      SetId: selectedCard.Set_ID ?? "",
+      SetID: selectedCard.Set_ID ?? "",
       ourPrice: selectedCard.our_price ?? null,
     });
 
     return NextResponse.json({
       success: true,
       message: `${selectedCard.Name} imported successfully.`,
-      uniqueId: selectedCard.Unique_ID,
+      UniqueID: selectedCard.Unique_ID,
     });
   } catch (error) {
     console.error("LORCANA SINGLE IMPORT ERROR:", error);

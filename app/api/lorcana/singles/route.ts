@@ -21,11 +21,13 @@ export async function GET(req: Request) {
       .select({
         id: lorcanaSingles.id,
         Name: lorcanaSingles.Name,
-        SetId: lorcanaSingles.SetId,
+        SetID: lorcanaSingles.SetID,
         SetName: lorcanaSingles.SetName,
         Image: lorcanaSingles.Image,
+        Unique_ID:lorcanaSingles.Unique_ID,
         ourPrice: lorcanaSingles.ourPrice,
         condition:lorcanaSingles.condition,
+        quantity:lorcanaSingles.quantity,
         Rarity: lorcanaSingles.Rarity,
       })
       .from(lorcanaSingles)

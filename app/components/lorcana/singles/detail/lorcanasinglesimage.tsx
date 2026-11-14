@@ -45,7 +45,7 @@ export default function LorcanaSinglesImage({ product }: Props) {
           {/* Close button stays fixed so it NEVER gets covered */}
           <button
             onClick={() => setIsZoomed(false)}
-            className="fixed top-4 right-4 px-3 py-1 bg-red-600 text-white rounded z-[60]"
+            className="fixed top-4 right-4 px-3 py-1 bg-red-600 text-white rounded z-index-60"
           >
             Close
           </button>

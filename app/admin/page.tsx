@@ -100,6 +100,7 @@ export default function AdminDashboard() {
                   >
                     Cards in Sets
                   </Link>
+                  
                   <Link
                     href="/admin/gundam/singles"
                     className="block px-4 py-2 text-white hover:bg-gray-700"
@@ -208,6 +209,13 @@ export default function AdminDashboard() {
                 >
                   Cards of Sets
                 </Link>
+
+                <Link
+                  href="/admin/lorcana/singles"
+                  className="block px-4 py-2 text-white hover:bg-gray-700"
+                >
+                  Search & Import
+                </Link>
                 <Link
                   href="/admin/lorcana/products"
                   className="block px-4 py-2 text-white hover:bg-gray-700"
@@ -246,7 +254,7 @@ export default function AdminDashboard() {
         rounded-md
         w-48
         z-50"
-                >
+              >
                 <Link
                   href="/admin/onepiece/cards"
                   className="block px-4 py-2 text-white hover:bg-gray-700"

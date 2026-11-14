@@ -7,6 +7,8 @@ export * from "./magic_sets";
 export * from "./gundam_cards";
 export * from "./gundam_singles";
 export * from "./gundam_sets";
+export * from "./gundam_search"
+export * from "./gundam_prices"
 export * from "./lorcana_sets";
 export * from "./lorcana_cards";
 export * from "./lorcana_prices";

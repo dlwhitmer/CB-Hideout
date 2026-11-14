@@ -1,11 +1,8 @@
-// ❌ REMOVE "use client"
-import { DetailPageParams } from "../../../../types/route-params";
 import { db } from "../../../../lib/db/db";
+import { DetailPageParams } from "../../../../types/route-params";
 import { onePieceSingles } from "../../../../lib/db/schema";
 import { eq } from "drizzle-orm";
-
-
-export const dynamic = "force-dynamic";
+import OnePieceSinglesDisplay from "../../../components/onepiece/singles/detail/onepiecedisplaypage";
 
 export default async function OnePieceSingleDetailPage({
   params,
@@ -13,25 +10,21 @@ export default async function OnePieceSingleDetailPage({
   const p = await params;
   const id = Number(p.id);
 
-  const result = await db
+  const card = await db
     .select()
     .from(onePieceSingles)
-    .where(eq(onePieceSingles.id, id));
+    .where(eq(onePieceSingles.id, Number(id)));
 
-  // const product = result[0];
-  // const results = await db
-  //   .select()
-  //   .from(magicPrices)
-  //   .where(eq(magicPrices.scryfallId, product.scryfallId))
-  //   .limit(1);
-
-  // const price = results[0] ?? null;
+  const product = card[0];
+  if (!product) {
+    return <div>Card not found. ID: {id}</div>;
+  }
 
   return (
-    <main className="w-max-full mx-auto space-y-10">
-      <div className="min-h-screen bg-[url('/images/bg-3.webp')] bg-no-repeat bg-size[100%_100%] p-2">
-        
-      </div>
-    </main>
+    <div className="min-h-screen h-auto bg-[url('/images/backgrounds/magic-bg3.webp')] bg-no-repeat bg-text[100%_100%]">
+      <main className="flex flex-col items-center justify-center min-h-screen py-2">
+        <OnePieceSinglesDisplay product={product} />
+      </main>
+    </div>
   );
 }

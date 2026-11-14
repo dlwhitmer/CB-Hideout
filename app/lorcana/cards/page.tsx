@@ -62,12 +62,12 @@ export default async function LorcanaCardsPage({ searchParams }) {
   );
 
   return (
-    <div className="min-h-screen bg-[url('/images/bg-23.webp')] bg-no-repeat bg-size[100%_100%]">
+    <div className="min-h-screen bg-[url('/images/backgrounds/bg-23.webp')] bg-no-repeat bg-size[100%_100%]">
       <div className="flex flex-col items-center text-white pt-4 space-y-4"></div>
 
       <div className="flex justify-center bg-[#fbf2c4] border-6 border-[#e5c185] rounded-3xl w-75 mt-5 mx-auto">
         <Image
-          src="/images/Lorcana-Logo.webp"
+          src="/products/lorcana/logo's/Lorcana-Logo.webp"
           alt="Lorcana Logo"
           width={220}
           height={70}

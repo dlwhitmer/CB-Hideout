@@ -87,13 +87,13 @@ export default async function MagicCardsPage({ searchParams }) {
   }
 
   return (
-    <div className="min-h-screen pt-3 bg-[url('/images/bg-13.webp')] bg-no-repeat bg-[length:100%_100%]">
+    <div className="min-h-screen pt-3 bg-[url('/images/backgrounds/bg-13.webp')] bg-no-repeat bg-[length:100%_100%]">
       <div className="text-center pt-5">
         <BackButtonToHome />
       </div>
       <div className="flex justify-center bg-[#fbf2c4] border-6 border-[#e5c185] rounded-3xl w-[300px] mx-auto">
         <img
-          src="/images/Magic-Logo2.webp"
+          src="/images/Magic-Logo.webp"
           alt="Lorcana Logo"
           width={220}
           height={70}

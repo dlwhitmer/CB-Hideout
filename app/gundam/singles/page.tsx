@@ -1,8 +1,6 @@
-
 import RefreshButton from "../../refreshbtn";
-import Image from "next/image";
-
-
+import GundamSinglesFilter from "../../components/gundam/singles/gundamsinglesfilter";
+import Link from "next/link";
 import { headers } from "next/headers";
 export const dynamic = "force-dynamic";
 
@@ -10,8 +8,15 @@ type SearchParams = {
   page?: string;
   cardType?: string;
   rarity?: string;
-  color?: string;
-
+  setId?: string;
+  cardColor?: string;
+  cardCost?: string;
+  counterAmount?: number;
+  cardPower?: string;
+  attribute?: string;
+  life?: number;
+  condition?: string;
+  ourOnePrice?: string;
   search?: string;
 };
 
@@ -25,8 +30,12 @@ export default async function GundamProductsPage(props: {
   const page = parseInt(sp.page ?? "1");
   const cardType = sp.cardType ?? "";
   const rarity = sp.rarity ?? "";
-  const cardColor = sp.color ?? "";
-
+  const cardColor = sp.cardColor ?? "";
+  const cardCost = sp.cardCost ?? "";
+  const cardPower = sp.cardPower ?? "";
+  const counterAmount = sp.counterAmount ?? null;
+  const attribute = sp.attribute ?? "";
+  const life = sp.life ?? null;
 
   // Next.js 16: headers() is a Promise
   const h = await headers();
@@ -39,109 +48,147 @@ export default async function GundamProductsPage(props: {
   if (cardType) params.set("cardType", cardType);
   if (rarity) params.set("rarity", rarity);
   if (cardColor) params.set("cardColor", cardColor);
-
+  if (cardCost) params.set("cardCost", cardCost);
+  if (cardPower) params.set("cardPower", cardPower);
+  if (counterAmount !== undefined)
+    params.set("counterAmount", String(counterAmount));
+  if (attribute) params.set("attribute", attribute);
+  if (life !== undefined) params.set("life", String(life));
 
   const response = await fetch(
     `${baseUrl}/api/gundam/singles/list?${params.toString()}`,
     { cache: "no-store" },
   );
-  console.log("API status:", response.status);
-  console.log("API content type:", response.headers.get("content-type"));
+  // console.log("API status:", response.status);
+  // console.log("API content type:", response.headers.get("content-type"));
 
   const responseText = await response.text();
-  console.log("API response:", responseText.slice(0, 500));
+  // console.log("API response:", responseText.slice(0, 500));
 
   const data = JSON.parse(responseText);
   const singles = data.data ?? [];
+  console.log("Singles count:", singles.length);
+  console.log("First card:", singles[0]);
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "gundam";
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className=" theme-gundam game-background min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
-       
-        <h1 className="mb-2 text-2xl font-bold">Trading Card Singles</h1>
-
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
           {/* LEFT FILTER SIDEBAR */}
           <aside className="border-r border-gray-200 pr-5">
-            {/* SELLERS */}
-            <section className="border-b border-gray-200 pb-5">
-              <h2 className="mb-3 text-lg font-bold">Sellers</h2>
-
-              <label className="mb-2 flex items-center gap-2 text-sm">
-                <input type="checkbox" className="h-4 w-4" />
-                Hideout
-              </label>
-            </section>
-
             {/* PRODUCT LINE */}
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Product Line Name</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/singles`}
-                  className="mb-3 flex items-center gap-2 text-sm"
+            <section>
+              {/* PRODUCT LINE */}
+              <div className="relative group">
+                <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer game-prod-view">
+                  <span>Shop Single Cards</span>
+                  <span className="text-xs ml-2">▶</span>
+                </div>
+
+                {/* SUBMENU */}
+                <div
+                  className="
+       gundam-sub"
                 >
-                  <input
-                    type="radio"
-                    name="productLine"
-                    className="accent-blue-600 h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
+                  <Link
+                    href="/magic/singles"
+                    className="product-links game-panel"
+                  >
+                    Magic the Gathering
+                  </Link>
+
+                  <Link
+                    href="/onepiece/singles"
+                    className="product-links game-panel"
+                  >
+                    One Piece
+                  </Link>
+
+                  <Link
+                    href="/gundam/singles"
+                    className="product-links game-panel"
+                  >
+                    Gundam
+                  </Link>
+                  <Link
+                    href="/lorcana/singles"
+                    className="product-links game-panel"
+                  >
+                    Lorcana
+                  </Link>
+                  <Link
+                    href="/riftbound/singles"
+                    className="product-links game-panel"
+                  >
+                    Riftbound
+                  </Link>
+                </div>
+              </div>
             </section>
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Browse Sets</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/cards`}
-                  className="mb-3 flex items-center gap-2 text-sm"
+            <section>
+              {/* PRODUCT LINE */}
+              <div className="relative group">
+                <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer game-prod-view">
+                  <span>View Set Cards</span>
+                  <span className="text-xs ml-2">▶</span>
+                </div>
+
+                {/* SUBMENU */}
+                <div
+                  className="
+        gundam-sub"
                 >
-                  <input
-                    type="radio"
-                    name="browseSets"
-                    className="h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
+                  <Link
+                    href="/magic/cards"
+                    className="product-links game-panel"
+                  >
+                    Magic the Gathering
+                  </Link>
+
+                  <Link
+                    href="/onepiece/cards"
+                    className="product-links game-panel"
+                  >
+                    One Piece
+                  </Link>
+
+                  <Link
+                    href="/gundam/cards"
+                    className="product-links game-panel"
+                  >
+                    Gundam
+                  </Link>
+                  <Link
+                    href="/lorcana/cards"
+                    className="product-links game-panel"
+                  >
+                    Lorcana
+                  </Link>
+                  <Link
+                    href="/riftbound/cards"
+                    className="product-links game-panel"
+                  >
+                    Riftbound
+                  </Link>
+                </div>
+              </div>
             </section>
 
             {/* MORE FILTERS */}
-            <section className="py-5">
-              <h2 className="mb-3 text-lg font-bold">Rarity</h2>
-
-              {["Common", "Uncommon", "Rare", "Mythic"].map((rarity) => (
-                <label
-                  key={rarity}
-                  className="mb-3 flex items-center gap-2 text-sm"
-                >
-                  <input type="checkbox" className="h-4 w-4" />
-                  {rarity}
-                </label>
-              ))}
+            <div className="border-b-2 game-border pt-2 mb-5 "></div>
+            {/* MORE FILTERS */}
+            <div className="pb-5">
+              <h2 className="filter-options">⬇️ Filter Options ⬇️</h2>
+            </div>
+            <Link href="/gundam/singles" className="reset-filter">
+              Reset Filters
+            </Link>
+            <section>
+              <GundamSinglesFilter />
             </section>
           </aside>
 
@@ -151,39 +198,44 @@ export default async function GundamProductsPage(props: {
             <form
               action="/gundam/singles"
               method="GET"
-              className="mb-6 flex flex-col gap-3 sm:flex-row"
+              className=" flex flex-col gap-2"
             >
+              <div className="game-logo p-2 rounded-3xl mx-auto w-fit flex justify-center">
+                <img
+                  src="/images/gundam-Logo.webp"
+                  alt="Gundam Logo"
+                  className="w-60 h-auto "
+                />
+              </div>
               <input
                 type="search"
                 name="search"
                 defaultValue={sp.search ?? ""}
                 placeholder="Search cards by name..."
-                className="min-w-0 flex-1 rounded-md border border-gray-300 px-4 py-3"
+                className="min-w-0 text-xl game-search flex-1 rounded-md border game-border px-4 py-3"
               />
 
               <button
                 type="submit"
-                className="rounded-md border border-gray-300 px-5 py-3 hover:bg-gray-100"
+                className="flex items-center w-25 h-8 rounded-xl mx-auto border-2 justify-center px-4 py-2"
               >
                 Search
               </button>
             </form>
 
-            {search && 
-            <RefreshButton/>
-             }
-            <p className="mb-4 text-sm text-gray-500">
+            {search && <RefreshButton />}
+            <p className="mb-4 text-sm game-page">
               Showing {singles.length} cards
             </p>
             {/* FOUR-COLUMN PRODUCT GRID */}
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4">
               {singles.map((p: any) => (
                 <article
                   key={p.id}
-                  className="flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md"
+                  className="flex flex-col rounded-lg border-3 game-border game-card p-3 shadow-sm transition hover:shadow-md"
                 >
                   {/* LARGE CARD IMAGE */}
-                  <a href={`/gundam/singles/${p.id}`}>
+                  <a href={`/gundam/singles/${p.productId}`}>
                     <div className="flex items-center justify-center">
                       <img
                         src={`/api/gundam/image?code=${p.productId}`}
@@ -195,17 +247,17 @@ export default async function GundamProductsPage(props: {
                   </a>
 
                   {/* CARD NAME */}
-                  <h2 className="mt-3 min-h-10 text-center text-sm font-semibold">
+                  <h2 className="mt-3 min-h-10 game-text text-center text-lg font-semibold">
                     {p.cardName}
                   </h2>
-                  <h2 className="min-h-10 text-center text-sm font-semibold">
+                  <h2 className="min-h-10 text-center game-text text-sm font-semibold">
                     {p.setName}
                   </h2>
 
                   {/* PRICE */}
-                  <p className="mt-1 text-xl font-bold text-gray-900">
-                    {p.ourPrice != null
-                      ? Number(p.ourPrice).toLocaleString("en-US", {
+                  <p className="mt-1 text-base pr-2 pl-2 mx-auto w-fit border-2 game-border font-bold game-accent">
+                    {p.marketPrice != null
+                      ? Number(p.marketPrice).toLocaleString("en-US", {
                           style: "currency",
                           currency: "USD",
                         })
@@ -216,7 +268,7 @@ export default async function GundamProductsPage(props: {
                   <div className="mt-auto flex flex-col gap-2 pt-2">
                     <a
                       href={`/gundam/singles/${p.id}`}
-                      className="rounded-md border border-gray-400 px-3 py-2 text-center text-sm hover:bg-gray-100"
+                      className="rounded-md border-2 game-border px-3 py-2 text-center text-sm game-more-info"
                     >
                       More Info
                     </a>
@@ -224,7 +276,7 @@ export default async function GundamProductsPage(props: {
                     <button
                       type="button"
                       disabled
-                      className="rounded-full bg-amber-300 px-3 py-2 text-sm font-semibold text-gray-900 opacity-70"
+                      className="rounded-full game-button px-3 py-2 text-sm font-semibold"
                       title="Cart functionality will be added later"
                     >
                       Add to Cart

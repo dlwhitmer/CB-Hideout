@@ -23,12 +23,13 @@ export default function GundamSinglesImage({ product }: Props) {
       {!isZoomed && (
         <div className="flex flex-col items-center">
           <img
-            src={product.imageUrl}
+            src={`/api/gundam/image?code=${product.productId}`}
             alt={product.name}
             width={200}
             height={250}
             className="rounded pb-2"
           />
+          console.log({product.productId})
           <button
             onClick={() => setIsZoomed(true)}
             className="mb-4 px-4 py-2 bg-blue-600 text-white rounded"
@@ -53,7 +54,7 @@ export default function GundamSinglesImage({ product }: Props) {
           {/* Scrollable zoom area */}
           <div className="flex justify-center py-10">
             <img
-              src={product.imageUrl}
+              src={`/api/gundam/image?code=${product.productId}`}
               alt={product.name}
               width={400}     // ← enlarge as much as you want
               height={900}   // ← scroll will handle the rest

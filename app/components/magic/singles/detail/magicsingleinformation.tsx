@@ -17,7 +17,7 @@ export default function MagicSingleInfo({ product, showBack }: Props) {
     <section className="p-3">
       <div className="stat-cat">
         <span>
-          <h2 className="stat-h2">Card Information</h2>
+          <h2 className="stat-h2  bg-[#58508d]">Card Information</h2>
         </span>
       </div>
 

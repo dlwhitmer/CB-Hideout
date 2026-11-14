@@ -32,6 +32,8 @@ export default function LorcanaSinglesPage() {
       );
       const data = await res.json();
 
+      console.log("LORCANA INVENTORY RESPONSE:", data);
+
       setCards(data.rows);
       setTotal(data.total);
     }
@@ -46,8 +48,6 @@ export default function LorcanaSinglesPage() {
           <label className="mr-2 text-[18px] font-semibold">
             Filter by Set:
           </label>
-
-    
         </div>
         <div className="flex justify-center mb-2">
           <img
@@ -66,9 +66,10 @@ export default function LorcanaSinglesPage() {
           <thead>
             <tr className="bg-[#f8cc1b] text-black">
               <th className="px-3 py-2 text-center">Image</th>
-              <th className="px-3 py-2 text-center">Product ID</th>
+              <th className="px-3 py-2 text-center">Card ID</th>
               <th className="px-3 py-2 text-center">Name</th>
               <th className="px-3 py-2 text-center">Our Price</th>
+              <th className="px-3 py-2 text-center">Condition</th>
               <th className="px-3 py-2 text-center">Quantity</th>
               <th className="px-3 py-2 text-center">Actions</th>
             </tr>
@@ -85,13 +86,14 @@ export default function LorcanaSinglesPage() {
                   />
                 </td>
                 <td className="px-3 py-2 text-center font-bold">
-                  {card.UniqueId}
+                  {card.Unique_ID}
+                </td>
+                <td className="px-3 py-2 text-center font-bold">{card.Name}</td>
+                <td className="px-3 py-2 text-center font-bold">
+                   ${Number(card.ourPrice ?? 0).toFixed(2)}
                 </td>
                 <td className="px-3 py-2 text-center font-bold">
-                  {card.Name}
-                </td>
-                <td className="px-3 py-2 text-center font-bold">
-                  ${card.ourPrice}
+                  {card.condition}
                 </td>
                 <td className="px-3 py-2 text-center font-bold">
                   {card.quantity}

@@ -57,12 +57,12 @@ export default async function OnePieceCardsPage({ searchParams }) {
   // );
 
   return (
-    <div className="min-h-screen bg-[url('/images/bg-23.webp')] bg-no-repeat bg-[length:100%_100%]">
+    <div className="min-h-screen bg-[url('/images/backgrounds/bg-23.webp')] bg-no-repeat bg-[length:100%_100%]">
       {/* Disclaimer + Bucket Buttons grouped together */}
       <div className="flex flex-col items-center text-white pt-4 space-y-4">
         <div className="flex justify-center bg-[#fbf2c4] border-6 border-[#e5c185] rounded-3xl w-[300px] mt-5 mx-auto">
           <img
-            src="/images/OnePiece-Logo.webp"
+            src="/products/onepiece/Logo's/OnePiece-Logo.webp"
             alt="Lorcana Logo"
             width={220}
             height={70}

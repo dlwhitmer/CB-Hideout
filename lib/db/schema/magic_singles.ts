@@ -20,6 +20,7 @@ export const magicSingles = sqliteTable("magic_singles", {
   colorIdentity: text("color_identity"),
   keywords: text("keywords"),
   layout: text("layout"),
+  legalities: text("legalities"),
 
   // Raw Scryfall backup
   card_faces: text("card_faces"),

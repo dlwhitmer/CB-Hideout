@@ -5,19 +5,22 @@ import { eq } from "drizzle-orm";
 
 export async function POST(req: Request) {
   try {
-    const { scryfallId: id } = await req.json();
+    const { id } = await req.json();
 
     const res = await fetch(`https://api.scryfall.com/cards/${id}`, {
       headers: { "User-Agent": "hideout-app/1.0" },
     });
 
-
-
     const card = await res.json();
-    console.log("SCRYFALL RAW RESPONSE:", card); // ← ADD THIS
 
-    if (card.object === "error") {
-      return Response.json({ error: card.details }, { status: 400 });
+    console.log("SCRYFALL STATUS:", res.status);
+    console.log("SCRYFALL RAW RESPONSE:", card);
+
+    if (!res.ok || card.object === "error") {
+      return Response.json(
+        { error: card.details ?? "Scryfall request failed." },
+        { status: res.status || 400 },
+      );
     }
 
     const mapped = mapMagicSingleToDB(card);

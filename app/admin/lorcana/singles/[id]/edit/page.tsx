@@ -1,4 +1,3 @@
-
 "use client";
 
 import BackButton from "../../../../../backButton";
@@ -7,11 +6,12 @@ import { useEffect, useState } from "react";
 
 type LorcanaSingle = {
   id: number;
-  productId: string;
-  name: string;
-  setName: string | null;
-  rarity: string | null;
-  imageUrl: string | null;
+  Unique_ID: string;
+  Name: string;
+  CardNum: string;
+  SetName: string | null;
+  Rarity: string | null;
+  Image: string | null;
   ourPrice: number | null;
 };
 
@@ -20,6 +20,7 @@ export default function EditLorcanaSinglePage() {
 
   const [card, setCard] = useState<LorcanaSingle | null>(null);
   const [ourPrice, setOurPrice] = useState("");
+  const [condition, setCondition] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -53,6 +54,7 @@ export default function EditLorcanaSinglePage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ourPrice: ourPrice === "" ? null : Number(ourPrice),
+        condition: condition === "" ? null : String(condition),
       }),
     });
 
@@ -62,57 +64,84 @@ export default function EditLorcanaSinglePage() {
       return;
     }
 
-    window.location.href = "/admin/lorcana/singles";
+    window.location.href = "/admin/lorcana/singles/inventory";
   }
 
   if (!card) return <div>Loading card...</div>;
 
   return (
-    <div className="min-h-screen w-full bg-[#ffd380]">
-      <div className="mx-auto min-h-screen max-w-100 pt-3 text-center text-black">
-        <h1 className="mb-4 text-[30px] font-bold">
-          Edit Lorcana Card Price
-        </h1>
+    <div className=" min-h-screen w-full bg-[#ffd380]">
+      <div className="mx-auto border-4 border-green-600 max-w-150 pt-3 text-center text-black">
+        <h1 className="mb-4 text-[30px] font-bold">Edit Lorcana Card Price</h1>
 
         <form
           onSubmit={handleSubmit}
-          className="flex max-w-sm flex-col gap-3 bg-[#fbf2c4] p-5"
+          className="flex max-w-150 flex-col gap-3 bg-[#fbf2c4] p-5"
         >
           <div className="flex justify-center">
             <BackButton />
           </div>
 
           <div className="flex justify-center">
-            {card.imageUrl && (
+            {card.Image && (
               <img
-                src={card.imageUrl}
-                alt={card.name}
+                src={card.Image}
+                alt={card.Name}
                 width={180}
                 height={250}
                 className="rounded shadow"
               />
             )}
           </div>
+          <div className="border-b-3">
+            <p className="underline">Card Name</p>
+            <p className="text-base font-bold">{card.Name}</p>
+            <p className="underline">Set Name</p>
+            <p className="font-semibold">{card.SetName}</p>
+            <p className="underline">Card ID:</p>
+            <p className="break-all text-base font-semibold text-gray-600">
+              {card.Unique_ID}
+            </p>
+          </div>
+          <div className="grid grid-cols-3 gap-4 items-end">
+            {/* Market Price */}
+            <div>
+              <label className="block text-sm mb-2">Current Price</label>
+              <div className="border rounded px-3 py-2 bg-gray-100">
+                ${Number(ourPrice || 0).toFixed(2)}
+              </div>
+            </div>
 
-          <p className="text-xl font-bold">{card.name}</p>
-          <p>{card.setName}</p>
-          <p>{card.rarity}</p>
+            {/* Our Price */}
+            <div >
+              <label className=" block text-sm mb-2">Our Price</label>
+              <input
+                type="number"
+                step="0.01"
+                value={ourPrice}
+                onChange={(e) => setOurPrice(e.target.value)}
+                className="w-full border rounded px-3 py-2"
+              />
+            </div>
 
-          <p className="break-all text-sm text-gray-600">
-            Product ID: {card.productId}
-          </p>
+            {/* Condition */}
+            <div>
+              <label className="block text-sm mb-2">Condition</label>
+              <select
+                value={condition}
+                onChange={(e) => setCondition(e.target.value)}
+                className="w-full h-10 border rounded px-3 py-2"
+              >
+                <option value="NM">Near Mint</option>
+                <option value="LP">Lightly Played</option>
+                <option value="MP">Moderately Played</option>
+                <option value="HP">Heavily Played</option>
+                <option value="DMG">Damaged</option>
+              </select>
+            </div>
+          </div>
 
-          <label className="text-left text-lg font-semibold">
-            Our Selling Price ($)
-            <input
-              className="mt-1 w-full rounded border p-2 text-xl"
-              type="number"
-              min="0"
-              step="0.01"
-              value={ourPrice}
-              onChange={(e) => setOurPrice(e.target.value)}
-            />
-          </label>
+
 
           <button
             type="submit"

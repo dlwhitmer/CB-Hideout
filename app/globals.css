@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: transparent;
   --foreground: #171717;
-
 }
-.white-input {
+/* .white-input {
   border: 3px solid white !important;
   -webkit-border-color: white !important;
   outline: none !important;
@@ -16,8 +15,7 @@
   -webkit-border-color: black !important;
   outline: none !important;
   appearance: none !important;
-}
-
+} */
 
 .scene {
   transform-style: preserve-3d;
@@ -57,10 +55,12 @@
 .group:hover .group-hover\:rotate-y-180 {
   transform: rotateY(180deg);
 }
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
 
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
-
-
-

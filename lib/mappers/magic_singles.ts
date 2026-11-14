@@ -97,6 +97,7 @@ export function mapMagicSingleToDB(single: any): InsertMagicSingle {
 
     rarity: single.rarity,
     lang: single.lang,
+    legalities: JSON.stringify(single.legalities ?? {}),
 
     quantity: 1,
     usd: single.usd ? Number(single.usd) : null,
@@ -105,14 +106,13 @@ export function mapMagicSingleToDB(single: any): InsertMagicSingle {
     eur: single.eur ? Number(single.eur) : null,
     eurFoil: single.eur_foil ? Number(single.eur_foil) : null,
     tix: single.tix ? Number(single.tix) : null,
-    ourPrice: Number(single.our_price),
-    ourFoil: Number(single.our_foil),
-    ourEtched: Number(single.our_etched),
-
+    ourPrice: 0,
+    ourFoil: 0,
+    ourEtched: 0,
     fetchedAt: Date.now(),
 
     artist: single.artist ?? null,
-    condition:single.condition,
+    condition: single.condition,
     releasedAt: single.released_at ?? null,
   };
 }

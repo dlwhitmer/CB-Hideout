@@ -1,11 +1,11 @@
-import { InsertOnePieceCard } from "../../../../lib/db/schema";
-import StatRow from "../../StatRow";
+import { InsertOnePieceSingle } from "../../../../../lib/db/schema";
+import StatRow from "../../../StatRow";
 
 type Props = {
-  product: InsertOnePieceCard;
+  product: InsertOnePieceSingle;
 };
 
-export default function OnePieceStats({ product }: Props) {
+export default function OnePieceSinglesStats({ product }: Props) {
   const type = product.cardType?.trim().toLowerCase();
 
   let header = "";

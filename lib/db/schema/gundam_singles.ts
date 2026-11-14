@@ -24,7 +24,7 @@ export const gundamSingles = sqliteTable("gundam_singles", {
   keywordEffects: text("keyword_effects", { mode: "json" }).notNull(),
   imageUrl: text("image_url").notNull(),
   condition: text("condition"),
-  quantity: integer("quantity").default(0),
+  quantity: integer("quantity").default(1),
   ourPrice: integer("our_price").notNull(),
 });
 

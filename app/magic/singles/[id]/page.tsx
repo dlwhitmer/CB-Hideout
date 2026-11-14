@@ -30,7 +30,7 @@ export default async function MagicSingleDetailPage({
 
   return (
     <main className="w-max-full mx-auto space-y-10">
-      <div className="min-h-screen bg-[url('/images/bg-3.webp')] bg-no-repeat bg-[length:100%_100%] p-2">
+      <div className="min-h-screen bg-[url('/images/backgrounds/bg-3.webp')] bg-no-repeat bg-[length:100%_100%] p-2">
         <MagicSinglesDisplay product={product} price={price} />
       </div>
     </main>

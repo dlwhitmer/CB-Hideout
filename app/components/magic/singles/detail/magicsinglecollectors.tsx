@@ -26,7 +26,7 @@ export default function MagicSingleCollector({ product }: Props) {
     <section className="pb-3">
       <div className="stat-cat">
         <span>
-          <h2 className="stat-h2">Collecting Information</h2>
+          <h2 className="stat-h2  bg-[#58508d]">Collecting Information</h2>
         </span>
       </div>
       <div className="stat-rows">

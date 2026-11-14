@@ -8,10 +8,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-screen overflow-x-hidden">
+    <html lang="en">
+      <body>
         <HeaderServer />
-        <main>{children}</main>
+        <main
+          style={{
+            backgroundColor: "transparent",
+            minHeight: "100vh",
+          }}
+        >
+          {children}
+        </main>
       </body>
     </html>
   );

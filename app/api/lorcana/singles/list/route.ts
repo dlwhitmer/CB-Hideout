@@ -11,9 +11,9 @@ export async function GET(req: Request) {
     const search = searchParams.get("search") ?? "";
     const Type = searchParams.get("Type") ?? "";
     const Rarity = searchParams.get("Rarity") ?? "";
-    const SetId = searchParams.get("SetId") ?? "";
+    const SetID = searchParams.get("SetID") ?? "";
     const Color = searchParams.get("Color") ?? "";
-    const UniqueId=searchParams.get("UniqueId") ?? "";
+    const Unique_ID=searchParams.get("Unique_ID") ?? "";
     const page = Math.max(1, Number(searchParams.get("page") ?? "1"));
     const pageSize = 10;
 
@@ -31,12 +31,12 @@ export async function GET(req: Request) {
       conditions.push(eq(lorcanaSingles.Rarity, Rarity));
     }
 
-    if (SetId) {
-      conditions.push(eq(lorcanaSingles.SetId, SetId));
+    if (SetID) {
+      conditions.push(eq(lorcanaSingles.SetID, SetID));
     }
    
-    if (UniqueId) {
-      conditions.push(eq(lorcanaSingles.UniqueId, UniqueId));
+    if (Unique_ID) {
+      conditions.push(eq(lorcanaSingles.Unique_ID, Unique_ID));
     }
 
     if (search) {
@@ -49,7 +49,7 @@ export async function GET(req: Request) {
       .select(getTableColumns(lorcanaSingles))
       .from(lorcanaSingles)
       .where(where)
-      .orderBy(lorcanaSingles.UniqueId)
+      .orderBy(lorcanaSingles.Unique_ID)
       .limit(pageSize)
       .offset((page - 1) * pageSize);
 

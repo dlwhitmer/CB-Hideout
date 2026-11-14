@@ -25,15 +25,15 @@ export function mapLorcanaSingleToDB(single: any): InsertLorcanaSingle {
     Strength: Number(single.Strength ?? 0),
 
     Rarity: single.Rarity ?? "",
-    UniqueId: single.Unique_ID ?? "",
-    CardNum: single.single_Num ?? "",
+    Unique_ID: single.Unique_ID ?? "",
+    CardNum: single.Card_Num ?? "",
 
     // ✔ Body_Text is present here, but default if missing
     BodyText: single.Body_Text ?? "",
     ourPrice: single.our_price ?? "",
     quantity: 1,
     DateModified: single.Date_Modified ?? "",
-    SetId: single.Set_ID ?? "",
+    SetID: single.Set_ID ?? "",
     condition: single.condition,
   };
 }

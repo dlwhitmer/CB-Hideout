@@ -9,7 +9,7 @@ export async function GET() {
     })
     .from(lorcanaSets)
     .orderBy(lorcanaSets.SetID);
-    console.log("ADMIN ROUTE DB SETS:", rows);
+   
 
   return Response.json(rows);
 }

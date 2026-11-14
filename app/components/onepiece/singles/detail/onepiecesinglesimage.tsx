@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { InsertOnePieceCard } from "../../../../lib/db/schema";
-import BackButton from "../../../backButton";
+import { InsertOnePieceSingle } from "../../../../../lib/db/schema";
+import BackButton from "../../../../backButton";
 
 
 type Props = {
-  product: InsertOnePieceCard;
+  product: InsertOnePieceSingle;
 };
 
-export default function OnePieceCardsImage({ product }: Props) {
+export default function OnePieceSinglesImage({ product }: Props) {
   const [isZoomed, setIsZoomed] = useState(false);
 
   return (

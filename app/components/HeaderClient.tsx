@@ -15,16 +15,13 @@ export default function HeaderClient() {
         {/* Logo */}
         <Link href="/" className="flex flex-col items-center">
           <Image
-            src="/images/CBH_Logo.png"
+            src="/images/cardboard.webp"
             alt="Site Logo"
             width={1024}
             height={1024}
-            className="h-14 w-auto"
+            className="h-25 pt-3 w-auto"
             priority
           />
-          <span className="text-white text-[9px] sm:text-xs md:text-sm lg:text-xl font-bold whitespace-nowrap">
-            THE CARDBOARD HIDEOUT
-          </span>
         </Link>
 
         {/* Search Bar (desktop) */}
@@ -85,8 +82,7 @@ export default function HeaderClient() {
             <Link
               href="/about"
               onClick={() => setMobileOpen(false)}
-              className="block px-4 py-2 text-center hover:bg-white/10"
-            >
+              className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
             About Us
             </Link>
           </div>
@@ -94,9 +90,9 @@ export default function HeaderClient() {
             <Link
               href="/magic/singles"
               onClick={() => setMobileOpen(false)}
-              className="block px-4 py-2 text-center hover:bg-white/10"
-            >
-              Magic
+              className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
+            
+              Explore: Magic
             </Link>
           </div>
 
@@ -107,7 +103,7 @@ export default function HeaderClient() {
                 href="/gundam/singles"
                 className="block px-4 py-2 hover:bg-white/10"
               >
-                Gundam
+                Explore: Gundam
               </Link>
             </div>
           </div>
@@ -118,7 +114,7 @@ export default function HeaderClient() {
                 href="/lorcana/singles"
                 className="block px-4 py-2 hover:bg-white/10"
               >
-                Lorcana
+                Explore: Lorcana
               </Link>
             </div>
           </div>
@@ -129,7 +125,7 @@ export default function HeaderClient() {
                 href="/onepiece/singles"
                 className="block px-4 py-2 hover:bg-white/10"
               >
-                One Piece
+                Explore: One Piece
               </Link>
             </div>
           </div>
@@ -140,7 +136,7 @@ export default function HeaderClient() {
                 href="/riftbound/singles"
                 className="block px-4 py-2 hover:bg-white/10"
               >
-                Riftbound
+                Explore: Riftbound
               </Link>
             </div>
           </div>

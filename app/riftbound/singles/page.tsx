@@ -1,5 +1,6 @@
 
 import RefreshButton from "../../refreshbtn";
+import Link from "next/link";
 
 
 
@@ -54,7 +55,7 @@ export default async function RiftBoundProductsPage(props: {
   const data = JSON.parse(responseText);
   const singles = data.data ?? [];
   const totalPages = Math.ceil(data.total / data.pageSize);
-  const currentGame = "riftbound";
+  
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
@@ -77,56 +78,125 @@ export default async function RiftBoundProductsPage(props: {
 
             {/* PRODUCT LINE */}
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Product Line Name</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/singles`}
-                  className="mb-3 flex items-center gap-2 text-sm"
-                >
-                  <input
-                    type="radio"
-                    name="productLine"
-                    className="accent-blue-600 h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
-            </section>
+            <section>
+               {/* PRODUCT LINE */}
+            <div className="relative group">
+              <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer hover:text-[#ffca3a]">
+                <span>Product Line</span>
+                <span className="text-xs ml-2">▶</span>
+              </div>
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Browse Sets</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/cards`}
-                  className="mb-3 flex items-center gap-2 text-sm"
+              {/* SUBMENU */}
+              <div
+                className="
+        text-[13px]
+        invisible
+        opacity-0
+        group-hover:visible
+        group-hover:opacity-100
+        transition-delay-300
+        absolute
+        left-full
+        top-0
+        bg-white
+        border
+        rounded-md
+        w-48
+        z-50"
+              >
+                <Link
+                  href="/magic/singles"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
                 >
-                  <input
-                    type="radio"
-                    name="browseSets"
-                    className="h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
+                  Magic the Gathering
+                </Link>
+
+                <Link
+                  href="/onepiece/singles"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                  One Piece
+                </Link>
+
+                <Link
+                  href="/gundam/singles"                className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Gundam
+                </Link>
+                <Link
+                  href="/lorcana/singles"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Lorcana
+                </Link>
+                <Link
+                  href="/riftbound/singles"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Riftbound
+                </Link>
+              </div>
+            </div>
+            </section>
+            <section>
+               {/* SET CARDS VIEW */}
+            <div className="relative group">
+              <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer hover:text-[#ffca3a]">
+                <span>View Set Cards</span>
+                <span className="text-xs ml-2">▶</span>
+              </div>
+
+              {/* SUBMENU */}
+              <div
+                className="
+        text-[13px]
+        invisible
+        opacity-0
+        group-hover:visible
+        group-hover:opacity-100
+        transition-delay-300
+        absolute
+        left-full
+        top-0
+        bg-white
+        border
+        rounded-md
+        w-48
+        z-50"
+              >
+                <Link
+                  href="/magic/cards"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                  Magic the Gathering
+                </Link>
+
+                <Link
+                  href="/onepiece/cards"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                  One Piece
+                </Link>
+
+                <Link
+                  href="/gundam/cards"                className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Gundam
+                </Link>
+                <Link
+                  href="/lorcana/cards"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Lorcana
+                </Link>
+                <Link
+                  href="/riftbound/cards"
+                  className="block px-4 py-2 text-black font-bold hover:bg-gray-100"
+                >
+                 Riftbound
+                </Link>
+              </div>
+            </div>
             </section>
 
             {/* MORE FILTERS */}
@@ -149,10 +219,17 @@ export default async function RiftBoundProductsPage(props: {
           <main className="min-w-0">
             {/* SEARCH AND SORT */}
             <form
-              action="/riftbound/singles"
+              action="/magic/singles"
               method="GET"
-              className="mb-6 flex flex-col gap-3 sm:flex-row"
+              className=" flex flex-col gap-2"
             >
+              <div className=" bg-[#ffffff] p-3 rounded-3xl mx-auto w-fit flex justify-center">
+                <img
+                  src="/products/riftbound/Logo's/RiftBound-Logo1.webp"
+                  alt="One Piece"
+                  className="w-60 h-auto"
+                />
+              </div>
               <input
                 type="search"
                 name="search"
@@ -163,7 +240,7 @@ export default async function RiftBoundProductsPage(props: {
 
               <button
                 type="submit"
-                className="rounded-md border border-gray-300 px-5 py-3 hover:bg-gray-100"
+                className="flex items-center w-25 h-8  mx-auto border-2 rounded-xl justify-center py-2"
               >
                 Search
               </button>

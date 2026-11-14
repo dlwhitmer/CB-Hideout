@@ -1,7 +1,5 @@
-
 import RefreshButton from "../../refreshbtn";
-import Image from "next/image";
-
+import Link from "next/link";
 
 import { headers } from "next/headers";
 export const dynamic = "force-dynamic";
@@ -27,7 +25,6 @@ export default async function LorcanaProductsPage(props: {
   const rarity = sp.Rarity ?? "";
   const cardColor = sp.Color ?? "";
 
-
   // Next.js 16: headers() is a Promise
   const h = await headers();
   const host = h.get("host");
@@ -39,7 +36,6 @@ export default async function LorcanaProductsPage(props: {
   if (cardType) params.set("cardType", cardType);
   if (rarity) params.set("rarity", rarity);
   if (cardColor) params.set("cardColor", cardColor);
-
 
   const response = await fetch(
     `${baseUrl}/api/lorcana/singles/list?${params.toString()}`,
@@ -56,79 +52,129 @@ export default async function LorcanaProductsPage(props: {
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "lorcana";
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="min-h-screen bg-[#292333] text-[#D6B45C]">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
-       
-        <h1 className="mb-2 text-2xl font-bold">Trading Card Singles</h1>
+
+        <h1 className="mb-2 text-xl font-bold">The Cardboard Hideout</h1>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
           {/* LEFT FILTER SIDEBAR */}
           <aside className="border-r border-gray-200 pr-5">
             {/* SELLERS */}
-            <section className="border-b border-gray-200 pb-5">
-              <h2 className="mb-3 text-lg font-bold">Sellers</h2>
-
-              <label className="mb-2 flex items-center gap-2 text-sm">
-                <input type="checkbox" className="h-4 w-4" />
-                Hideout
-              </label>
-            </section>
+          
 
             {/* PRODUCT LINE */}
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Product Line Name</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/singles`}
-                  className="mb-3 flex items-center gap-2 text-sm"
-                >
-                  <input
-                    type="radio"
-                    name="productLine"
-                    className="accent-blue-600 h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
-            </section>
+            <section>
+               {/* PRODUCT LINE */}
+            <div className="relative group">
+              <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer hover:text-[#ffca3a]">
+                <span>Shop Single Cards </span>
+                <span className="text-xs ml-2">▶</span>
+              </div>
 
-            <section className="border-b border-gray-200 py-5">
-              <h2 className="mb-3 text-lg font-bold">Browse Sets</h2>
-              {[
-                { label: "Magic: The Gathering", value: "magic" },
-                { label: "One Piece", value: "onepiece" },
-                { label: "Gundam", value: "gundam" },
-                { label: "Lorcana", value: "lorcana" },
-                { label: "Riftbound", value: "riftbound" },
-              ].map((game) => (
-                <a
-                  key={game.value}
-                  href={`/${game.value}/cards`}
-                  className="mb-3 flex items-center gap-2 text-sm"
+              {/* SUBMENU */}
+              <div
+                className="
+                bg-[#3B2B50]
+               
+        text-[13px]
+        invisible
+        opacity-0
+        group-hover:visible
+        group-hover:opacity-100
+        transition-delay-300
+        absolute
+        left-full
+        top-0
+        border
+        rounded-md
+        w-48
+        z-50"
+              >
+                <Link
+                  href="/magic/singles"
+                  className="lorcana-prod-links"
                 >
-                  <input
-                    type="radio"
-                    name="browseSets"
-                    className="h-4 w-4"
-                    checked={game.value === currentGame}
-                    readOnly
-                  />
-                  {game.label}
-                </a>
-              ))}
-            </section>
+                  Magic the Gathering
+                </Link>
 
+                <Link
+                  href="/onepiece/singles"
+                  className="lorcana-prod-links"
+                >
+                  One Piece
+                </Link>
+
+                <Link
+                  href="/gundam/singles"                
+                  className="lorcana-prod-links"
+                >
+                 Gundam
+                </Link>
+                <Link
+                  href="/lorcana/singles"
+                  className="lorcana-prod-links"
+                >
+                 Lorcana
+                </Link>
+                <Link
+                  href="/riftbound/singles"
+                  className="lorcana-prod-links"
+                >
+                 Riftbound
+                </Link>
+              </div>
+            </div>
+            </section>
+              <section>
+               {/* PRODUCT LINE */}
+            <div className="relative group">
+              <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer hover:text-[#ffca3a]">
+                <span>Browse Set Cards</span>
+                <span className="text-xs ml-2">▶</span>
+              </div>
+
+              {/* SUBMENU */}
+              <div
+                className="
+        lorc-sub"
+              >
+                <Link
+                  href="/magic/cards"
+                  className="lorcana-prod-links"
+                >
+                  Magic the Gathering
+                </Link>
+
+                <Link
+                  href="/onepiece/cards"
+                  className="lorcana-prod-links"
+                >
+                  One Piece
+                </Link>
+
+                <Link
+                  href="/gundam/cards"                className="lorcana-prod-links"
+                >
+                 Gundam
+                </Link>
+                <Link
+                  href="/lorcana/cards"
+                  className="lorcana-prod-links"
+                >
+                 Lorcana
+                </Link>
+                <Link
+                  href="/riftbound/cards"
+                  className="lorcana-prod-links"
+                >
+                 Riftbound
+                </Link>
+              </div>
+            </div>
+            </section>
             {/* MORE FILTERS */}
             <section className="py-5">
               <h2 className="mb-3 text-lg font-bold">Rarity</h2>
@@ -149,30 +195,34 @@ export default async function LorcanaProductsPage(props: {
           <main className="min-w-0">
             {/* SEARCH AND SORT */}
             <form
-              action="/lorcana/singles"
+              action="/magic/singles"
               method="GET"
-              className="mb-6 flex flex-col gap-3 sm:flex-row"
+              className=" flex flex-col gap-2"
             >
+              <div className=" bg-[#ffffff] p-3 rounded-3xl mx-auto w-fit flex justify-center">
+                <img
+                  src="/products/Lorcana/Logo's/Lorcana-Logo.webp"
+                  alt="One Piece"
+                  className="w-60 h-auto"
+                />
+              </div>
               <input
                 type="search"
                 name="search"
                 defaultValue={sp.search ?? ""}
                 placeholder="Search cards by name..."
-                className="min-w-0 flex-1 rounded-md border border-gray-300 px-4 py-3"
+                className="min-w-0 flex-1 rounded-md border border-gray-300 px-4 py-3 placeholder-[D6B45C]" 
               />
 
               <button
                 type="submit"
-                className="rounded-md border border-gray-300 px-5 py-3 hover:bg-gray-100"
+                className="flex items-center w-25 h-8  mx-auto border-2 rounded-xl justify-center py-2"
               >
                 Search
               </button>
             </form>
-
-            {search && 
-            <RefreshButton/>
-             }
-            <p className="mb-4 text-sm text-gray-500">
+            {search && <RefreshButton />}
+            <p className="mb-4 text-sm text-[#D6B45C]">
               Showing {singles.length} cards
             </p>
             {/* FOUR-COLUMN PRODUCT GRID */}
@@ -180,14 +230,15 @@ export default async function LorcanaProductsPage(props: {
               {singles.map((p: any) => (
                 <article
                   key={p.id}
-                  className="flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md"
+                  className="flex flex-col rounded-lg border-2 border-[#e0b0ff]  bg-[#574871] p-3  shadow-sm transition hover:shadow-md"
                 >
+                    
                   {/* LARGE CARD IMAGE */}
                   <a href={`/lorcana/singles/${p.id}`}>
                     <div className="flex items-center justify-center">
-                      <Image
-                        src={p.cardImage || "/placeholder.png"}
-                        alt={p.cardName}
+                      <img
+                        src={p.Image || "/placeholder.png"}
+                        alt={p.Name}
                         className="h-auto max-h-50 w-full rounded object-contain"
                         loading="lazy"
                       />
@@ -196,14 +247,14 @@ export default async function LorcanaProductsPage(props: {
 
                   {/* CARD NAME */}
                   <h2 className="mt-3 min-h-10 text-center text-sm font-semibold">
-                    {p.cardName}
+                    {p.Name}
                   </h2>
                   <h2 className="min-h-10 text-center text-sm font-semibold">
-                    {p.setName}
+                    {p.SetName}
                   </h2>
 
                   {/* PRICE */}
-                  <p className="mt-1 text-xl font-bold text-gray-900">
+                  <p className="mt-1 text-xl font-bold text-[#D6B45C]">
                     {p.ourPrice != null
                       ? Number(p.ourPrice).toLocaleString("en-US", {
                           style: "currency",

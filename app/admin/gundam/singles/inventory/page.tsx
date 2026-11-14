@@ -68,6 +68,7 @@ export default function GundamSinglesPage() {
               <th className="px-3 py-2 text-center">Name</th>
               <th className="px-3 py-2 text-center">Our Price</th>
               <th className="px-3 py-2 text-center">Quantity</th>
+              <th className="px-3 py-2 text-center">Condition</th>
               <th className="px-3 py-2 text-center">Actions</th>
             </tr>
           </thead>
@@ -87,10 +88,13 @@ export default function GundamSinglesPage() {
                 </td>
                 <td className="px-3 py-2 text-center font-bold">{card.name}</td>
                 <td className="px-3 py-2 text-center font-bold">
-                  ${card.ourPrice}
+                   ${Number(card.ourPrice ?? 0).toFixed(2)}
                 </td>
                 <td className="px-3 py-2 text-center font-bold">
                   {card.quantity}
+                </td>
+                <td className="px-3 py-2 text-center font-bold">
+                  {card.condition}
                 </td>
 
                 <td className="px-3 py-2 whitespace-nowrap">

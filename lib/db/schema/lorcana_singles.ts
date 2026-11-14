@@ -2,7 +2,7 @@ import { sqliteTable, text, real, integer } from "drizzle-orm/sqlite-core";
 import { InferSelectModel, InferInsertModel } from "drizzle-orm";
 
 export const lorcanaSingles = sqliteTable("lorcana_singles", {
-  id: integer("id").primaryKey(),
+  id: integer("id").primaryKey({ autoIncrement: true }),
   Artist: text("Artist").notNull(),
   SetName: text("Set_Name").notNull(),
   Classifications: text("Classifications"),
@@ -20,18 +20,18 @@ export const lorcanaSingles = sqliteTable("lorcana_singles", {
   Type: text("Type").notNull(),
   Lore: integer("Lore").notNull(),
   Rarity: text("Rarity").notNull(),
-  FlavorText: text("Flavor_text"),
-  UniqueId: text("Unique_Id").notNull(),
+  FlavorText: text("Flavor_Text"),
+  Unique_ID: text("Unique_ID").notNull(),
   CardNum: integer("Card_Num").notNull(),
-  BodyText: text("Body_text"),
+  BodyText: text("Body_Text"),
   Willpower: integer("Willpower").notNull(),
   CardVariants: text("Card_Variants"),
   DateModified: text("Date_Modified").notNull(),
   Strength: integer("Strength").notNull(),
-  SetId: text("Set_id").notNull(),
+  SetID: text("Set_ID").notNull(),
   ourPrice: real("our_price"),
-  quantity: integer("quantity").default(0),
-  condition:text("condition"),
+  quantity: integer("quantity").default(1),
+  condition: text("condition"),
 });
 
 export type SelectLorcanaSingle = InferSelectModel<typeof lorcanaSingles>;

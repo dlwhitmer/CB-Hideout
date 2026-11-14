@@ -36,29 +36,42 @@ export default function UniversalImportPage() {
     if (type === "singles") {
       body = { id };
     } else if (type === "cards") {
-      body = {}; // no body needed
+      body = {};
     } else if (type === "import-set") {
       if (game === "gundam") {
         body = { setName: id };
-      } else if (game === "lorcana") {
+      } else if (
+        game === "lorcana" ||
+        game === "onepiece" ||
+        game === "riftbound"
+      ) {
         body = { setId: setCode };
-      } else if (game === "onepiece") {
-        body = { setId: setCode };
-      } else if (game === "riftbound") {
-        body = { setId: setCode }; // ✔ FIXED
       } else {
-        body = { setCode: setCode };
+        body = { setCode };
       }
     }
 
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    // console.log("IMPORT BUTTON FIRED");
+    // console.log("IMPORT URL:", url);
+    // console.log("IMPORT BODY:", body);
 
-    const data = await res.json();
-    alert(data.message || "Import complete");
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      console.log("IMPORT RESPONSE STATUS:", res.status);
+
+      const data = await res.json();
+      console.log("IMPORT RESPONSE:", data);
+
+      alert(data.message || data.error || "Import complete");
+    } catch (error) {
+      console.error("UNIVERSAL IMPORT ERROR:", error);
+      alert("Import request failed. Check the browser console.");
+    }
   };
 
   const getPlaceholder = () => {
@@ -132,6 +145,7 @@ export default function UniversalImportPage() {
         <option value="singles">Singles</option>
         <option value="cards">Cards</option>
         <option value="sets">Sets</option>
+        <option value="sets">Prices</option>
         <option value="import-set">One Set</option>
         <option value="booster">Booster Cards</option>
         <option value="st">Starter Deck Cards</option>
@@ -143,33 +157,33 @@ export default function UniversalImportPage() {
         {/* SINGLES FORM */}
         {type === "singles" && (
           <div className="mb-4 flex flex-col">
-             <label className="set-code-input ">Enter The Cards ID</label>
-          <input
-            type="text"
-            placeholder={getPlaceholder()}
-            value={id}
-            onChange={(e) => setId(e.target.value)}
-            className="sets-form black-input"
-          />
+            <label className="set-code-input ">Enter The Cards ID</label>
+            <input
+              type="text"
+              placeholder={getPlaceholder()}
+              value={id}
+              onChange={(e) => setId(e.target.value)}
+              className="sets-form black-input"
+            />
           </div>
         )}
         {/* ONE SET IMPORT */}
         {type === "import-set" && (
           <div className="mb-4 flex flex-col">
-             <label className="set-code-input">Enter The SetCode</label>
-          <input
-            type="text"
-            placeholder={getPlaceholder()} // optional, if you want dynamic text
-            value={setCode}
-            onChange={(e) => setSetCode(e.target.value)}
-            className="w-45 h-7 text-sm sm:text-sm text-black mx-auto bg-white p-2  text-center rounded-xl placeholder:text-black placeholder:font-bold"
-          />
+            <label className="set-code-input">Enter The SetCode</label>
+            <input
+              type="text"
+              placeholder={getPlaceholder()} // optional, if you want dynamic text
+              value={setCode}
+              onChange={(e) => setSetCode(e.target.value)}
+              className="w-45 h-7 text-sm sm:text-sm text-black mx-auto bg-white p-2  text-center rounded-xl placeholder:text-black placeholder:font-bold"
+            />
           </div>
         )}
 
         {/* SETS FORM */}
         {type === "sets" &&
-          game!=="magic" &&
+          game !== "magic" &&
           game !== "lorcana" &&
           game !== "onepiece" &&
           game !== "riftbound" && (

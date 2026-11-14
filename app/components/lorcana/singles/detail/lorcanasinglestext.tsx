@@ -12,7 +12,7 @@ export default function LorcanaSinglesText({ product }: Props) {
   const body = product.BodyText;
 
   return (
-    <section className="pb-10">
+    <section className="pb-2">
       <div className="stat-cat">
         <h2 className="stat-h2">Card Text</h2>
       </div>

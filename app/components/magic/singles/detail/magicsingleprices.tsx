@@ -15,7 +15,7 @@ export default function MagicSinglePrices({ product, price }: Props) {
     <section className="pb-3">
       <div className="stat-cat">
         <span>
-          <h2 className="stat-h2">Purchase Information</h2>
+          <h2 className="stat-h2  bg-[#58508d]">Purchase Information</h2>
         </span>
       </div>
 

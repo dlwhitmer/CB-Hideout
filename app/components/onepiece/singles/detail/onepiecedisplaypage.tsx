@@ -1,10 +1,10 @@
 "use client";
 
 import { InsertOnePieceSingle } from "../../../../../lib/db/schema";
-import OnePieceCardText from "./onepiecesinglestext";
-import OnePieceHeader from "./onepieceheader";
-import OnePieceSinglesImage from "./onepieceimagepage";
-import OnePieceStats from "./onepiecestats";
+import OnePieceSinglesImage from "./onepiecesinglesimage";
+import OnePieceSinglesHeader from "./onepiecesinglesheader";
+import OnePieceSinglesStats from "./onepiecesinglesstats";
+import OnePieceSinglesText from "./onepiecesinglestext";
 
 type Props = {
   product: InsertOnePieceSingle;
@@ -16,12 +16,10 @@ export default function OnePieceSinglesDisplay({ product }: Props) {
       <div className="display-image">
         <OnePieceSinglesImage product={product} />
       </div>
-
-      <div className=" display-stats">
-        <OnePieceHeader product={product}/>
-        <OnePieceStats product={product}/>
-        <OnePieceCardText product={product}/>
-      </div>
+      <OnePieceSinglesHeader product={product} />
+      <OnePieceSinglesStats product={product}/>
+      <OnePieceSinglesText product={product}/>
+      <div className=" display-stats"></div>
     </div>
   );
 }
