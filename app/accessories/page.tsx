@@ -2,12 +2,12 @@ import Image from "next/image";
 // import { eq } from "drizzle-orm";
 import { Users } from "../../lib/db/schema";
 import { db } from "../../lib/db/db";
-import { Accessory } from "../../lib/db/schema";
+import { Accessories } from "../../lib/db/schema";
 import { like, and, eq, sql } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
-export default async function AccessoryPage({
+export default async function AccessoriesPage({
   searchParams,
 }: {
   searchParams?: {
@@ -33,11 +33,11 @@ export default async function AccessoryPage({
   // ---------------------------
   const rows = await db
     .select()
-    .from(Accessory)
+    .from(Accessories)
     .where(
       and(
-        type ? like(Accessory.type, `%${type}%`) : undefined,
-        genre ? eq(Accessory.game, genre) : undefined,
+        type ? like(Accessories.type, `%${type}%`) : undefined,
+        genre ? eq(Accessories.game, genre) : undefined,
       ),
     )
     .limit(pageSize)
@@ -48,7 +48,7 @@ export default async function AccessoryPage({
   // ---------------------------
   const totalResult = await db
     .select({ count: sql<number>`count(*)` })
-    .from(Accessory);
+    .from(Accessories);
 
   const total = totalResult[0]?.count ?? 0;
   const totalPages = Math.ceil(total / pageSize);
