@@ -8,12 +8,11 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const cardId = Number(id);
+    const cardId = id;
 
-    if (!Number.isInteger(cardId) || cardId <= 0) {
+    if (!cardId.trim()) {
       return Response.json({ error: "Invalid card ID." }, { status: 400 });
     }
-
     const results = await db
       .select()
       .from(riftboundSingles)
@@ -38,9 +37,9 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
-    const cardId = Number(id);
+    const cardId = id;
 
-    if (!Number.isInteger(cardId) || cardId <= 0) {
+    if (!cardId.trim()) {
       return Response.json({ error: "Invalid card ID." }, { status: 400 });
     }
 
@@ -65,7 +64,7 @@ export async function PUT(
       .set({
         condition,
       })
-      .where(eq(riftboundSingles.riftboundId, id))
+      .where(eq(riftboundSingles.id, cardId))
       .returning({ id: riftboundSingles.id });
     if (result.length === 0) {
       return Response.json({ error: "Card not found." }, { status: 404 });
@@ -88,9 +87,9 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    const cardId = Number(id);
+    const cardId = id;
 
-    if (!Number.isInteger(cardId) || cardId <= 0) {
+    if (!cardId.trim()) {
       return Response.json({ error: "Invalid card ID." }, { status: 400 });
     }
 
