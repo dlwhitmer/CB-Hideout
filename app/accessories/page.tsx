@@ -2,7 +2,7 @@ import Image from "next/image";
 // import { eq } from "drizzle-orm";
 import { Users } from "../../lib/db/schema";
 import { db } from "../../lib/db/db";
-import { Accessories } from "../../lib/db/schema";
+import { Accessories } from "../../lib/db/schema/accessories";
 import { like, and, eq, sql } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";

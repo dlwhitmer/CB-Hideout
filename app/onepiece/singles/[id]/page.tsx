@@ -2,7 +2,7 @@ import { db } from "../../../../lib/db/db";
 import { DetailPageParams } from "../../../../types/route-params";
 import { onePieceSingles } from "../../../../lib/db/schema";
 import { eq } from "drizzle-orm";
-import OnePieceSinglesDisplay from "../../../components/onepiece/singles/detail/onepiecedisplaypage";
+import OnePieceSinglesDisplay from "../../../components/onepiece/singles/detail/onepiecesinglesdisplaypage";
 
 export default async function OnePieceSingleDetailPage({
   params,

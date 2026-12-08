@@ -2,7 +2,7 @@ import { DetailPageParams } from "../../../../types/route-params";
 import { db } from "../../../../lib/db/db";
 import { onePieceCards } from "../../../../lib/db/schema";
 import { eq } from "drizzle-orm";
-import OnePieceCardDisplay from "../../../components/onepiece/cards/detail/onepiecedisplaypage";
+import OnePieceCardDisplay from "../../../components/onepiece/cards/detail/onepiececarddisplaypage";
 export const dynamic = "force-dynamic";
 
 export default async function LorcanaCardsDetailPage({
