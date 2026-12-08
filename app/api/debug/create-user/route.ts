@@ -6,11 +6,12 @@ import { NextResponse } from "next/server";
 export async function GET() {
   const hash = await bcrypt.hash("Love2Code!", 10);
 
-  const result = await db.insert(Users).values({
-    username: "dwhitmer",
-    passwordHash: hash,
-    name: "Dan Whitmer",
-  });
+ const result = await db.insert(Users).values({
+  username: "dwhitmer",
+  passwordHash: hash,
+  firstName: "Dan",
+  lastName: "Whitmer",
+});
 
   return NextResponse.json({ inserted: true, result });
 }
