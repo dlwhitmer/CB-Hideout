@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 
 export async function POST(req: Request) {
   const body = await req.json();
-  const { username, password, name, address, city, state, zipcode } = body;
+  const { username, password, firstName, lastName, address, city, state, zipcode,e_mail } = body;
 
   if (!username || !password) {
     return Response.json({ error: "Missing fields" }, { status: 400 });
@@ -29,12 +29,14 @@ export async function POST(req: Request) {
   const result = await db.insert(Users).values({
     username,
     passwordHash: hash,
-    name,
+    firstName,
+    lastName,
     address,
     po_box: body.po_box,
     city,
     state,
     zipcode,
+    e_mail,
   }).returning();
 
   const user = result[0];

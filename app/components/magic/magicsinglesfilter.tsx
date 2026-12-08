@@ -14,8 +14,8 @@ export default function MagicSinglesFilter() {
           {/* SUB MENU */}
           <div
             className="
-          magic-sub
-      "
+            magic-sub
+            "
           >
             <Link
               href="/magic/singles?minPrice=0.01&maxPrice=9.99"

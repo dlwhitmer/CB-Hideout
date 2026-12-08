@@ -1,7 +1,10 @@
 import RefreshButton from "../../refreshbtn";
 import Link from "next/link";
 import { headers } from "next/headers";
+import AddToCartButton from "../../components/AddToCartButton";
 import MagicSinglesFilter from "../../components/magic/magicsinglesfilter";
+import { magicSingles } from "../../../lib/db/schema/magic_singles";
+import AddToWishlistButton from "../../components/AddToWishlistButton";
 export const dynamic = "force-dynamic";
 
 type SearchParams = {
@@ -57,8 +60,34 @@ export default async function MagicProductsPage(props: {
   const singles = data.data ?? [];
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "magic";
+
+  async function handleAddToCart(card: typeof magicSingles.$inferSelect) {
+    const res = await fetch("/api/cart", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        productId: card.scryfallId,
+        game: "magic",
+        quantity: 1,
+        condition: "NM",
+        finish: "Normal",
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.error || "Failed to add item to cart");
+      return;
+    }
+
+    alert("Added to cart!");
+  }
+
   return (
-    <div className="theme-magic game-background min-h-screen">
+    <div className="theme-magic game-page min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
@@ -79,7 +108,10 @@ export default async function MagicProductsPage(props: {
                   className="
         magic-sub"
                 >
-                  <Link href="/magic/singles" className="product-links game-panel">
+                  <Link
+                    href="/magic/singles"
+                    className="product-links game-panel"
+                  >
                     Magic the Gathering
                   </Link>
 
@@ -90,10 +122,16 @@ export default async function MagicProductsPage(props: {
                     One Piece
                   </Link>
 
-                  <Link href="/gundam/singles" className="product-links game-panel">
+                  <Link
+                    href="/gundam/singles"
+                    className="product-links game-panel"
+                  >
                     Gundam
                   </Link>
-                  <Link href="/lorcana/singles" className="product-links game-panel">
+                  <Link
+                    href="/lorcana/singles"
+                    className="product-links game-panel"
+                  >
                     Lorcana
                   </Link>
                   <Link
@@ -101,6 +139,12 @@ export default async function MagicProductsPage(props: {
                     className="product-links game-panel"
                   >
                     Riftbound
+                  </Link>
+                  <Link
+                    href="/cyberpunk/singles"
+                    className="product-links game-panel"
+                  >
+                   Cyberpunk
                   </Link>
                 </div>
               </div>
@@ -119,21 +163,36 @@ export default async function MagicProductsPage(props: {
                   className="
         magic-sub"
                 >
-                  <Link href="/magic/cards" className="product-links game-panel">
+                  <Link
+                    href="/magic/cards"
+                    className="product-links game-panel"
+                  >
                     Magic the Gathering
                   </Link>
 
-                  <Link href="/onepiece/cards" className="product-links game-panel">
+                  <Link
+                    href="/onepiece/cards"
+                    className="product-links game-panel"
+                  >
                     One Piece
                   </Link>
 
-                  <Link href="/gundam/cards" className="product-links game-panel">
+                  <Link
+                    href="/gundam/cards"
+                    className="product-links game-panel"
+                  >
                     Gundam
                   </Link>
-                  <Link href="/lorcana/cards" className="product-links game-panel">
+                  <Link
+                    href="/lorcana/cards"
+                    className="product-links game-panel"
+                  >
                     Lorcana
                   </Link>
-                  <Link href="/riftbound/cards" className="product-links game-panel">
+                  <Link
+                    href="/riftbound/cards"
+                    className="product-links game-panel"
+                  >
                     Riftbound
                   </Link>
                 </div>
@@ -142,13 +201,13 @@ export default async function MagicProductsPage(props: {
             <div className="border-b-2 game-border pt-2 mb-5 "></div>
             {/* MORE FILTERS */}
             <div className="pb-5">
-              <h2 className="filter-options">⬇️ Filter Options ⬇️</h2>
+              <h2 className="filter-options p-0.75 rounded-xl">⬇️ Filter Options ⬇️</h2>
             </div>
             <Link href="/magic/singles" className="reset-filter">
               Reset Filters
             </Link>
             <section>
-              <MagicSinglesFilter/>
+              <MagicSinglesFilter />
             </section>
           </aside>
 
@@ -172,7 +231,7 @@ export default async function MagicProductsPage(props: {
                 name="search"
                 defaultValue={sp.search ?? ""}
                 placeholder="Search cards by name..."
-                className="min-w-0 flex-1 game-search rounded-lg border-2 game-border px-4 py-3"
+                className="placeholder:text-[#fbf2c4] min-w-0 flex-1 game-search rounded-lg border-2 game-border px-4 py-3"
               />
 
               <button
@@ -215,7 +274,8 @@ export default async function MagicProductsPage(props: {
                   </h2>
 
                   {/* PRICE */}
-                  <p className="mt-1 text-base font-bold game-accent">$
+                  <p className="mt-1 text-base font-bold game-accent">
+                    $
                     {p.ourPrice != null
                       ? Number(p.ourPrice).toLocaleString("en-US", {
                           style: "currency",
@@ -225,22 +285,16 @@ export default async function MagicProductsPage(props: {
                   </p>
 
                   {/* PRODUCT ACTIONS */}
-                  <div className="mt-auto flex flex-col gap-2 pt-2">
+                  <div className="mt-auto mx-auto flex flex-col gap-2 pt-2">
                     <a
                       href={`/magic/singles/${p.id}`}
                       className="rounded-md border game-border px-3 py-2 text-center text-sm game-more-info"
                     >
                       More Info
                     </a>
-
-                    <button
-                      type="button"
-                      disabled
-                      className="rounded-full game-button px-3 py-2 text-sm font-semibold opacity-70"
-                      title="Cart functionality will be added later"
-                    >
-                      Add to Cart
-                    </button>
+               
+                    <AddToWishlistButton productId={p.scryfallId}/>
+                    <AddToCartButton productId={p.scryfallId} />
                   </div>
                 </article>
               ))}

@@ -5,7 +5,7 @@ export default function BackButton() {
   const router = useRouter();
 
   return (
-<div className="pb-10 pointer-events-auto">
+<div className="pb-3 pointer-events-auto">
   <button
   onClick={() => {
     console.log("Back clicked");

@@ -57,7 +57,7 @@ export default async function RiftBoundProductsPage(props: {
   const totalPages = Math.ceil(data.total / data.pageSize);
   
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className=" theme-riftbound game-page min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
        
@@ -135,6 +135,12 @@ export default async function RiftBoundProductsPage(props: {
                 >
                  Riftbound
                 </Link>
+                     <Link
+                    href="/cyberpunk/singles"
+                    className="product-links game-panel"
+                  >
+                   Cyberpunk
+                  </Link>
               </div>
             </div>
             </section>
@@ -257,7 +263,7 @@ export default async function RiftBoundProductsPage(props: {
               {singles.map((p: any) => (
                 <article
                   key={p.id}
-                  className="flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow-md"
+                  className="flex flex-col rounded-lg game-card p-3 shadow-sm transition hover:shadow-md"
                 >
                   {/* LARGE CARD IMAGE */}
                   <a href={`/riftbound/singles/${p.id}`}>

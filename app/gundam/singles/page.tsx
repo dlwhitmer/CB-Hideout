@@ -9,8 +9,12 @@ type SearchParams = {
   cardType?: string;
   rarity?: string;
   setId?: string;
-  cardColor?: string;
-  cardCost?: string;
+  color?: string;
+  trait?: string;
+  hp?: string;
+  ap?: string;
+  cost?: string;
+  level: string;
   counterAmount?: number;
   cardPower?: string;
   attribute?: string;
@@ -30,12 +34,16 @@ export default async function GundamProductsPage(props: {
   const page = parseInt(sp.page ?? "1");
   const cardType = sp.cardType ?? "";
   const rarity = sp.rarity ?? "";
-  const cardColor = sp.cardColor ?? "";
-  const cardCost = sp.cardCost ?? "";
+  const color = sp.color ?? "";
+  const cost = sp.cost ?? "";
+  const hp = sp.hp ?? "";
+  const ap = sp.ap ?? "";
+  const level = sp.level ?? "";
   const cardPower = sp.cardPower ?? "";
   const counterAmount = sp.counterAmount ?? null;
   const attribute = sp.attribute ?? "";
   const life = sp.life ?? null;
+  const trait = sp.trait ?? "";
 
   // Next.js 16: headers() is a Promise
   const h = await headers();
@@ -47,8 +55,12 @@ export default async function GundamProductsPage(props: {
   if (search) params.set("search", search);
   if (cardType) params.set("cardType", cardType);
   if (rarity) params.set("rarity", rarity);
-  if (cardColor) params.set("cardColor", cardColor);
-  if (cardCost) params.set("cardCost", cardCost);
+  if (color) params.set("color", color);
+  if (cost) params.set("cost", cost);
+  if (hp) params.set("hp", hp);
+  if (ap) params.set("ap", ap);
+  if (trait) params.set("trait", trait);
+  if (level) params.set("level", level);
   if (cardPower) params.set("cardPower", cardPower);
   if (counterAmount !== undefined)
     params.set("counterAmount", String(counterAmount));
@@ -72,7 +84,7 @@ export default async function GundamProductsPage(props: {
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "gundam";
   return (
-    <div className=" theme-gundam game-background min-h-screen">
+    <div className=" theme-gundam game-page min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
@@ -97,7 +109,7 @@ export default async function GundamProductsPage(props: {
                     href="/magic/singles"
                     className="product-links game-panel"
                   >
-                    Magic the Gathering
+                    Magic
                   </Link>
 
                   <Link
@@ -125,6 +137,12 @@ export default async function GundamProductsPage(props: {
                   >
                     Riftbound
                   </Link>
+                       <Link
+                    href="/cyberpunk/singles"
+                    className="product-links game-panel"
+                  >
+                   Cyberpunk
+                  </Link>
                 </div>
               </div>
             </section>
@@ -146,7 +164,7 @@ export default async function GundamProductsPage(props: {
                     href="/magic/cards"
                     className="product-links game-panel"
                   >
-                    Magic the Gathering
+                    Magic
                   </Link>
 
                   <Link
@@ -200,11 +218,11 @@ export default async function GundamProductsPage(props: {
               method="GET"
               className=" flex flex-col gap-2"
             >
-              <div className="game-logo p-2 rounded-3xl mx-auto w-fit flex justify-center">
+              <div className="p-2 rounded-3xl mx-auto w-fit flex justify-center">
                 <img
-                  src="/images/gundam-Logo.webp"
+                  src="/images/gundam-Logo3.webp"
                   alt="Gundam Logo"
-                  className="w-60 h-auto "
+                  className="w-60 h-auto rounded-2xl"
                 />
               </div>
               <input
@@ -212,7 +230,7 @@ export default async function GundamProductsPage(props: {
                 name="search"
                 defaultValue={sp.search ?? ""}
                 placeholder="Search cards by name..."
-                className="min-w-0 text-xl game-search flex-1 rounded-md border game-border px-4 py-3"
+                className="min-w-0 text-xl game-search flex-1 rounded-md border game-border px-4 py-3 placeholder:text-[#000] font-semibold"
               />
 
               <button
@@ -224,7 +242,7 @@ export default async function GundamProductsPage(props: {
             </form>
 
             {search && <RefreshButton />}
-            <p className="mb-4 text-sm game-page">
+            <p className="mb-4 text-sm">
               Showing {singles.length} cards
             </p>
             {/* FOUR-COLUMN PRODUCT GRID */}
@@ -248,7 +266,7 @@ export default async function GundamProductsPage(props: {
 
                   {/* CARD NAME */}
                   <h2 className="mt-3 min-h-10 game-text text-center text-lg font-semibold">
-                    {p.cardName}
+                    {p.name}
                   </h2>
                   <h2 className="min-h-10 text-center game-text text-sm font-semibold">
                     {p.setName}
@@ -267,7 +285,7 @@ export default async function GundamProductsPage(props: {
                   {/* PRODUCT ACTIONS */}
                   <div className="mt-auto flex flex-col gap-2 pt-2">
                     <a
-                      href={`/gundam/singles/${p.id}`}
+                      href={`/gundam/singles/${p.productId}`}
                       className="rounded-md border-2 game-border px-3 py-2 text-center text-sm game-more-info"
                     >
                       More Info

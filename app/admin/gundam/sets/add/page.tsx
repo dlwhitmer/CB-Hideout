@@ -32,12 +32,7 @@ export default function AddGundamSetPage() {
           onChange={(e) => setForm({ ...form, setName: e.target.value })}
         />
 
-        {/* <input
-          placeholder="Total Cards"
-          type="integer"
-          value={form.totalCards}
-          onChange={e => setForm({ ...form, totalCards: integer(e.target.value) })}
-        /> */}
+        
 
         <button type="submit">Add Set</button>
       </form>

@@ -27,6 +27,10 @@ export default function UniversalImportPage() {
       url = `/api/${game}/cards/starter`;
     } else if (type === "sets") {
       url = `/api/${game}/sets/import`;
+    } else if (type === "prices") {
+      url = `/api/${game}/import_prices`;
+    } else if (type === "search") {
+      url = `/api/${game}/import_search`;
     } else {
       url = `/api/${game}/${type}/import`;
     }
@@ -145,7 +149,8 @@ export default function UniversalImportPage() {
         <option value="singles">Singles</option>
         <option value="cards">Cards</option>
         <option value="sets">Sets</option>
-        <option value="sets">Prices</option>
+        <option value="search">Search</option>
+        <option value="prices">Prices</option>
         <option value="import-set">One Set</option>
         <option value="booster">Booster Cards</option>
         <option value="st">Starter Deck Cards</option>

@@ -5,14 +5,36 @@
   --dpvtext: #e6e1d6;
 }
 .theme-magic {
-  --game-bg-image: url(/images/backgrounds/smoke1.webp);
-  --game-bg: transparent;
+  --game-bg-image: url("/images/backgrounds/main-page-bg.webp");
+  --game-bg: #082d50;
+  --game-panel: #5b565e;
+  --game-menu: #4d4c52;
+  --game-card-bg: #15165e;
+  --game-text: #e5e2e7;
+  --game-panel-text: #cbc6cf;
+  --game-panel-hover-bg: #cacaca;
+  --game-panel-hover-text: #000000;
+  --game-heading: #f8ed8b;
+  --game-accent: #dba346;
+  --game-highlight: #493052;
+  --game-border: #c0c0c0;
+  --game-search-bg: #15165e;
+  --game-search-text: #fbf2c4;
+  --game-search-btn-bg: #c0c0c0;
+  --game-search-btn-hover-bg: #d3d3d3;
+  --game-search-btn-hover-text: #000000;
+  --game-search-btn-text: #2a3439;
+  --game-add-btn-bg: #ffdb58;
+  --game-add-btn-text: #2a3439;
+}
+.theme-main {
+  --game-bg: #6495ed;
   --game-panel: #5b565e;
   --game-menu: #4d4c52;
   --game-card-bg: #494343;
   --game-text: #e5e2e7;
-  --game-panel-text: #cbc6cf;
-  --game-panel-hover-bg: #cacaca;
+  --game-panel-text: #000080;
+  --game-panel-hover-bg: #b0e0e6;
   --game-panel-hover-text: #000000;
   --game-heading: #f8ed8b;
   --game-accent: #dba346;
@@ -29,32 +51,38 @@
 }
 
 .theme-gundam {
-  --game-bg-image: url(/images/backgrounds/bg-58.webp);
-  --game-bg: transparent;
+   --game-bg-image: url("/images/backgrounds/main-page-bg.webp");
+  --game-bg: #082d50;
   --game-search-bg: #3e2d4b;
-  --game-logo-bg:#e1e4e8;
+  --game-submit-text: #ffffff;
+  --game-submit-hover-text: #80d6ff;
+  --game-filters-text: #1c85db;
+  --game-filters-hover-text: #a9e3ff;
+  --game-logo-bg: #e1e4e8;
+  --game-submenu-hover-text: #a9e3ff;
   --game-panel: #000000;
   --game-menu: #9fadca;
-  --game-card-bg: #2a1737;
+  --game-card-bg: #15165e;
   --game-text: #e5e2e7;
-  --game-panel-text: #ffffff;
+  --game-panel-text: #1c85db;
   --game-panel-hover-bg: transparent;
-  --game-panel-hover-text: #ffffff;
+  --game-panel-hover-text: #a9e3ff;
   --game-heading: #f8ed8b;
   --game-accent: #af92b5;
   --game-highlight: #493052;
   --game-border: #c0c0c0;
-  --game-search-bg: #3e2d4b;
-  --game-search-text: #cbc6cf;
+  --game-search-text: #344a9c;
   --game-add-btn-bg: #ffdb58;
   --game-add-btn-text: #2a3439;
 }
 
 .theme-lorcana {
-  --game-bg: #211a2c;
+   --game-bg-image: url("/images/backgrounds/main-page-bg.webp");
+  --game-bg: #082d50;
   --game-panel: #352947;
   --game-menu: #282035;
   --game-text: #f1eafa;
+  --game-card-bg: #15165e;
   --game-heading: #e5c66d;
   --game-accent: #b99bd7;
   --game-highlight: #59416f;
@@ -62,8 +90,8 @@
 }
 
 .theme-onepiece {
-  --game-bg-image: url(/images/backgrounds/onepiece-bg3.webp);
-  --game-bg: #transparent;
+   --game-bg-image: url("/images/backgrounds/main-page-bg.webp");
+  --game-bg: #082d50;
   --game-panel: #6683db;
   --game-menu: #7985ac;
   --game-text: #e9e3e3;
@@ -72,7 +100,7 @@
   --game-search-text: #020522;
   --game-panel-hover-bg: transparent;
   --game-panel-hover-text: #c9c6ee;
-  --game-card-bg: #0c073a;
+  --game-card-bg: #15165e;
   --game-heading: #e7b85c;
   --game-accent: #0ac3f1;
   --game-highlight: #49313a;
@@ -81,21 +109,40 @@
   --game-border: #b2e9e6;
 }
 
+.game-sub-menu a:hover {
+  color: var(--game-submenu-hover-text);
+}
+.game-filters {
+  color: var(--game-filters-text);
+}
+
+.game-filters:hover {
+  color: var(--game-filters-hover-text);
+}
+.game-submit {
+  color: var(--game-submit-text);
+}
+.game-submit:hover {
+  color: var(--game-submit-hover-text);
+}
+
 .theme-riftbound {
-  --game-bg: #171323;
+   --game-bg-image: url("/images/backgrounds/main-page-bg.webp");
+  --game-bg: #082d50;
   --game-panel: #302443;
   --game-menu: #241b32;
   --game-text: #eee5fa;
   --game-heading: #c5a4ff;
+  --game-card-bg: #15165e;
   --game-accent: #d6ae65;
   --game-highlight: #49365f;
   --game-border: #70568b;
 }
-.game-logo{
+.game-logo {
   background-color: var(--game-logo-bg);
 }
 .game-background {
-  background-image: var(--game-bg-image);
+  background-image: var(--game-bg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -110,12 +157,16 @@
   color: var(--game-search-btn-hover-text);
 }
 .game-page {
-  background-color: var(--game-bg-image);
+  background-image: var(--game-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: var(--game-text);
+  min-height: 100vh;
 }
 .game-search {
   background-color: var(--game-search-bg);
-  color: var(--game-search-text);
+  color: var(--game-text);
 }
 
 .game-button {
@@ -129,7 +180,7 @@
 
 .game-panel {
   background-color: var(--game-bg);
-  color: var(--panel-game-text);
+  color: var(--game-panel-text);
 }
 .game-panel:hover {
   background-color: var(--game-panel-hover-bg);
@@ -171,6 +222,9 @@
 
 .game-border {
   border-color: var(--game-border);
+}
+.game-sub-menu:hover {
+  color: var(--game-sub-menu-hover-text);
 }
 
 .magic-title {
@@ -253,7 +307,7 @@
   @apply w-85 text-[12px] sm:w-85 sm:text-[12px] md:w-120 md:text-[14px] lg:w-175 lg:text-[16px] mx-auto pr-1 pl-1 bg-[#1b4552b3];
 }
 .main-page {
-  @apply relative min-h-screen bg-[url('/images/backgrounds/arcane-bg.webp')] bg-cover bg-center bg-no-repeat p-2 sm:p-4 md:p-6 lg:p-10;
+  @apply relative min-h-screen bg-[url(/images/backgrounds/main-page-bg.webp)]  bg-cover bg-center bg-no-repeat;
 }
 .main-page-banners {
   @apply max-w-150 sm:max-w-150 md:max-w-225 lg:max-w-[1920px] mx-auto;
@@ -306,7 +360,19 @@
   @apply flex justify-center w-fit mx-auto text-[#ffca3a] border text-base font-semibold;
 }
 .filters {
-  @apply text-[14px] font-bold text-[#b2aab8] flex items-center justify-center w-full cursor-pointer hover:text-[#e5e2e7];
+  @apply text-[14px] font-bold flex items-center justify-center w-full cursor-pointer;
+}
+.main-filters {
+  @apply text-[14px] font-bold flex items-center justify-center w-full cursor-pointer;
+}
+.main-sub {
+  background-color: #6495ed;
+  @apply text-[14px] invisible opacity-0
+    group-hover:visible group-hover:opacity-100
+    absolute left-[calc(100%-10px)] top-0 border rounded-md w-48 z-50;
+}
+.filters {
+  @apply text-[14px] font-bold flex items-center justify-start w-fit cursor-pointer;
 }
 .product-links {
   @apply block px-4 py-2 text-[16px] font-semibold;
@@ -319,7 +385,7 @@
   width: 12rem;
   display: none;
   flex-direction: column;
-  background-color: #d1c7a9;
+  background-image: url("/images/backgrounds/menu-bg.webp");
   border: 1px solid;
   border-radius: 6px;
   z-index: 50;
@@ -330,13 +396,20 @@
 }
 
 .gundam-sub {
-  background-color: #d1c7a9;
+  background-image: url("/images/backgrounds/menu-bg.webp");
+  @apply text-[14px] invisible opacity-0
+    group-hover:visible group-hover:opacity-100
+    absolute left-full top-0 border rounded-md w-40 z-50;
+}
+.magic-sub {
+  background-color: #918c8c;
   @apply text-[14px] invisible opacity-0
     group-hover:visible group-hover:opacity-100
     absolute left-full top-0 border rounded-md w-48 z-50;
 }
-.magic-sub {
-  background-color: #918c8c;
+
+.main-sub {
+  background-color: transparent;
   @apply text-[14px] invisible opacity-0
     group-hover:visible group-hover:opacity-100
     absolute left-full top-0 border rounded-md w-48 z-50;

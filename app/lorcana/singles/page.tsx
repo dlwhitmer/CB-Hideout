@@ -2,6 +2,7 @@ import RefreshButton from "../../refreshbtn";
 import Link from "next/link";
 
 import { headers } from "next/headers";
+import LorcanaSinglesFilter from "../../components/lorcana/singles/lorcanasinglesfilter";
 export const dynamic = "force-dynamic";
 
 type SearchParams = {
@@ -52,11 +53,11 @@ export default async function LorcanaProductsPage(props: {
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "lorcana";
   return (
-    <div className="min-h-screen bg-[#292333] text-[#D6B45C]">
+    <div className="theme-lorcana game-page min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
 
-        <h1 className="mb-2 text-xl font-bold">The Cardboard Hideout</h1>
+        
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
           {/* LEFT FILTER SIDEBAR */}
@@ -77,54 +78,46 @@ export default async function LorcanaProductsPage(props: {
               {/* SUBMENU */}
               <div
                 className="
-                bg-[#3B2B50]
-               
-        text-[13px]
-        invisible
-        opacity-0
-        group-hover:visible
-        group-hover:opacity-100
-        transition-delay-300
-        absolute
-        left-full
-        top-0
-        border
-        rounded-md
-        w-48
-        z-50"
+                lorc-sub"
               >
                 <Link
                   href="/magic/singles"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                   Magic the Gathering
                 </Link>
 
                 <Link
                   href="/onepiece/singles"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                   One Piece
                 </Link>
 
                 <Link
                   href="/gundam/singles"                
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                  Gundam
                 </Link>
                 <Link
                   href="/lorcana/singles"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                  Lorcana
                 </Link>
                 <Link
                   href="/riftbound/singles"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                  Riftbound
                 </Link>
+                     <Link
+                    href="/cyberpunk/singles"
+                    className="product-links game-panel"
+                  >
+                   Cyberpunk
+                  </Link>
               </div>
             </div>
             </section>
@@ -143,51 +136,49 @@ export default async function LorcanaProductsPage(props: {
               >
                 <Link
                   href="/magic/cards"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                   Magic the Gathering
                 </Link>
 
                 <Link
                   href="/onepiece/cards"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                   One Piece
                 </Link>
 
                 <Link
-                  href="/gundam/cards"                className="lorcana-prod-links"
+                  href="/gundam/cards"                
+                  className="product-links"
                 >
                  Gundam
                 </Link>
                 <Link
                   href="/lorcana/cards"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                  Lorcana
                 </Link>
                 <Link
                   href="/riftbound/cards"
-                  className="lorcana-prod-links"
+                  className="product-links"
                 >
                  Riftbound
                 </Link>
               </div>
             </div>
             </section>
+     
             {/* MORE FILTERS */}
-            <section className="py-5">
-              <h2 className="mb-3 text-lg font-bold">Rarity</h2>
-
-              {["Common", "Uncommon", "Rare", "Mythic"].map((rarity) => (
-                <label
-                  key={rarity}
-                  className="mb-3 flex items-center gap-2 text-sm"
-                >
-                  <input type="checkbox" className="h-4 w-4" />
-                  {rarity}
-                </label>
-              ))}
+          <div className="pb-5">
+              <h2 className="filter-options">⬇️ Filter Options ⬇️</h2>
+            </div>
+            <Link href="/gundam/singles" className="reset-filter">
+              Reset Filters
+            </Link>
+            <section>
+              <LorcanaSinglesFilter />
             </section>
           </aside>
 
@@ -199,7 +190,7 @@ export default async function LorcanaProductsPage(props: {
               method="GET"
               className=" flex flex-col gap-2"
             >
-              <div className=" bg-[#ffffff] p-3 rounded-3xl mx-auto w-fit flex justify-center">
+              <div className="p-3 rounded-3xl mx-auto w-fit flex justify-center">
                 <img
                   src="/products/Lorcana/Logo's/Lorcana-Logo.webp"
                   alt="One Piece"
@@ -230,7 +221,7 @@ export default async function LorcanaProductsPage(props: {
               {singles.map((p: any) => (
                 <article
                   key={p.id}
-                  className="flex flex-col rounded-lg border-2 border-[#e0b0ff]  bg-[#574871] p-3  shadow-sm transition hover:shadow-md"
+                  className="flex flex-col rounded-lg border-2 game-card p-3 shadow-sm transition hover:shadow-md"
                 >
                     
                   {/* LARGE CARD IMAGE */}

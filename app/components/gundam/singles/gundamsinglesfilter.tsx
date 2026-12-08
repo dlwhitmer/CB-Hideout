@@ -1,12 +1,29 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function GundamSinglesFilter() {
+  const [inquire, setInquire] = useState("");
+  const [attack, setAttack] = useState("");
+  const [health, setHealth] = useState("");
+  const [cost, setCost] = useState("");
+  const [lvl, setLvl] = useState("");
+  const router = useRouter();
+  function resetInputs() {
+    setHealth("");
+    setAttack("");
+    setLvl("");
+    setCost("");
+    setInquire("");
+  }
   return (
     <section className="gundam-theme flex flex-col gap-1">
       <section className="pt-1">
         {/* PRICE FILTER */}
         <div className="relative group">
-          <div className="filters">
+          <div className="game-filters flex justify-center">
             <span>Sort by Price</span>
             <span className="text-[10px] ml-2">▶</span>
           </div>
@@ -59,7 +76,7 @@ export default function GundamSinglesFilter() {
 
       <section>
         <div className="relative group">
-          <div className="filters">
+          <div className="game-filters flex justify-center">
             <span>Card Type</span>
             <span className="text-[10px] ml-2">▶</span>
           </div>
@@ -120,7 +137,7 @@ export default function GundamSinglesFilter() {
       <section>
         {/* PRICE FILTER */}
         <div className="relative group">
-          <div className="filters">
+          <div className="game-filters flex justify-center">
             <span>Card Color</span>
             <span className="text-[10px] ml-2">▶</span>
           </div>
@@ -167,7 +184,7 @@ export default function GundamSinglesFilter() {
 
       <section>
         <div className="relative group">
-          <div className="filters">
+          <div className="game-filters flex justify-center">
             <span>Rarity</span>
             <span className="text-[10px] ml-2">▶</span>
           </div>
@@ -182,7 +199,7 @@ export default function GundamSinglesFilter() {
               </div>
 
               {/* SECOND MENU */}
-              <div className="gundam-sub-level">
+              <div className="gundam-sub-level game-sub-menu">
                 <Link href="/gundam/singles?rarity=C">Common</Link>
                 <Link href="/gundam/singles?rarity=C%2B">Common +</Link>
                 <Link href="/gundam/singles?rarity=C%2B%2B">Common ++</Link>
@@ -196,7 +213,7 @@ export default function GundamSinglesFilter() {
               </div>
 
               {/* SECOND MENU */}
-              <div className="gundam-sub-level">
+              <div className="gundam-sub-level game-sub-menu">
                 <Link href="/gundam/singles?rarity=U">Uncommon</Link>
                 <Link href="/gundam/singles?rarity=U%2B">Uncommon +</Link>
                 <Link href="/gundam/singles?rarity=U%2B%2B">Uncommon ++</Link>
@@ -209,7 +226,7 @@ export default function GundamSinglesFilter() {
               </div>
 
               {/* SECOND MENU */}
-              <div className="gundam-sub-level">
+              <div className="gundam-sub-level game-sub-menu">
                 <Link href="/gundam/singles?rarity=R">Rare</Link>
                 <Link href="/gundam/singles?rarity=R%2B">Rare +</Link>
                 <Link href="/gundam/singles?rarity=R%2B%2B">Rare ++</Link>
@@ -222,10 +239,12 @@ export default function GundamSinglesFilter() {
               </div>
 
               {/* SECOND MENU */}
-              <div className="gundam-sub-level">
+              <div className="gundam-sub-level game-sub-menu">
                 <Link href="/gundam/singles?rarity=LR">Legend Rare</Link>
-                <Link href="/gundam/singles?rarity=LR%2B">Legend Rare +</Link>
-                <Link href="/gundam/singles?rarity=LR%2B%2B">Legend Rare ++</Link>
+                <Link href="/gundam/singles?rarity=LR %2B">Legend Rare +</Link>
+                <Link href="/gundam/singles?rarity=LR %2B%2B">
+                  Legend Rare ++
+                </Link>
               </div>
             </div>
             <div className="relative group/common">
@@ -235,7 +254,7 @@ export default function GundamSinglesFilter() {
               </div>
 
               {/* SECOND MENU */}
-              <div className="gundam-sub-level">
+              <div className="gundam-sub-level game-sub-menu">
                 <Link href="/gundam/singles?rarity=P">Promo</Link>
                 <Link href="/gundam/singles?rarity=P%2B">Promo +</Link>
                 <Link href="/gundam/singles?rarity=P%2B%2B">Promo ++</Link>
@@ -245,6 +264,97 @@ export default function GundamSinglesFilter() {
         </div>
       </section>
 
+      <section className=" text-white flex justify-center">
+        <input
+          value={lvl}
+          onChange={(e) => setLvl(e.target.value)}
+          placeholder="Enter Level 1-10"
+          className=" w-40 border border-white placeholder:text-yellow-300 text-center"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            router.push(`/gundam/singles?level=${encodeURIComponent(lvl)}`);
+            resetInputs();
+          }}
+          className="game-submit hover:scale-120"
+        >
+          &nbsp; Submit
+        </button>
+      </section>
+
+      <section className=" text-white flex justify-center">
+        <input
+          value={cost}
+          onChange={(e) => setCost(e.target.value)}
+          placeholder="Enter Cost 1-10"
+          className=" w-40 border border-white placeholder:text-yellow-300 text-center"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            router.push(`/gundam/singles?cost=${encodeURIComponent(cost)}`);
+            resetInputs();
+          }}
+          className="game-submit hover:scale-120"
+        >
+          &nbsp; Submit
+        </button>
+      </section>
+      <section className=" text-white flex justify-center">
+        <input
+          value={attack}
+          onChange={(e) => setAttack(e.target.value)}
+          placeholder="Enter AP 1-10"
+          className=" w-40 border border-white placeholder:text-yellow-300 text-center"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            router.push(`/gundam/singles?ap=${encodeURIComponent(attack)}`);
+            resetInputs();
+          }}
+          className="game-submit hover:scale-120"
+        >
+          &nbsp; Submit
+        </button>
+      </section>
+      <section className=" text-white flex justify-center">
+        <input
+          value={health}
+          onChange={(e) => setHealth(e.target.value)}
+          placeholder="Enter HP 1-10"
+          className=" w-40 border border-white placeholder:text-yellow-300 text-center"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            router.push(`/gundam/singles?hp=${encodeURIComponent(health)}`);
+            resetInputs();
+          }}
+          className="game-submit hover:scale-120"
+        >
+          &nbsp; Submit
+        </button>
+      </section>
+      <section className=" text-white flex justify-center">
+        <input
+          value={inquire}
+          onChange={(e) => setInquire(e.target.value)}
+          placeholder="Enter Trait to filter"
+          className=" w-40 border border-white placeholder:text-yellow-300 text-center"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            router.push(`/gundam/singles?trait=${encodeURIComponent(inquire)}`);
+            resetInputs();
+          }}
+          className="game-submit hover:scale-120"
+        >
+          &nbsp; Submit
+        </button>
+      </section>
     </section>
   );
 }

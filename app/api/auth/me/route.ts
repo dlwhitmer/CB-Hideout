@@ -13,7 +13,12 @@ export async function GET() {
   }
 
   const user = await db
-    .select()
+    .select({
+      id: Users.id,
+      firstName: Users.firstName,
+      lastName: Users.lastName,
+      username: Users.username,
+    })
     .from(Users)
     .where(eq(Users.id, Number(userId)))
     .limit(1);
@@ -21,4 +26,5 @@ export async function GET() {
   return NextResponse.json({
     user: user[0] || null,
   });
+
 }

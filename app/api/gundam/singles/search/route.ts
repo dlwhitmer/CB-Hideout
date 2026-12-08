@@ -36,8 +36,15 @@ export async function GET(request: Request) {
         const cardNumber = String(card.card_number ?? "").toLowerCase();
         const productId = String(card.product_id ?? "").toLowerCase();
         const setCode = String(card.set_code ?? "").toLowerCase();
-        console.log("GUNDAM CARD DATA:", JSON.stringify(card, null, 2));
-
+        // console.log("GUNDAM CARD DATA:", JSON.stringify(card, null, 2));
+        if (cardNumber.includes("st01-006")) {
+          console.log(
+            "MATCHING CARD:",
+            card.card_number,
+            card.rarity,
+            card.product_id,
+          );
+        }
         if (
           name.includes(query) ||
           cardNumber.includes(query) ||

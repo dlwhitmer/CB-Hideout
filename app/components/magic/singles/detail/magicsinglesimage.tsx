@@ -60,6 +60,7 @@ export default function MagicSinglesImage({
             </button>
           )}
         </div>
+        
       )}
 
       {/* Zoomed card */}
@@ -83,6 +84,7 @@ export default function MagicSinglesImage({
               height="600"
               className="rounded pointer-events-none"
             />
+            
 
             {/* BACK (only if double-faced) */}
             {backImage && (

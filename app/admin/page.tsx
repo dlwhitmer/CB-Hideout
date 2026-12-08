@@ -3,9 +3,9 @@ import Link from "next/link";
 export default function AdminDashboard() {
   return (
     <section className="bg-[#d6eadf] min-h-screen">
-      <div className="bg-[#7593af] w-fit mx-auto">
+      <div className="bg-[#7593af] w-fit pt-2 mx-auto">
         <div>
-          <h1 className="text-lg sm:text-lg md:text-2xl lg:text-3xl font-bold  text-[#c7522a]  underline decoration-[#000000] text-center">
+          <h1 className="text-lg sm:text-lg md:text-2xl  lg:text-3xl font-bold  text-[#c7522a]  underline decoration-[#000000] text-center">
             Admin Dashboard
           </h1>
           <p className="text-lg font-bold text-center">
@@ -21,7 +21,7 @@ export default function AdminDashboard() {
        w-full"
         >
           {/*LEFT COLUMN*/}
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center">
             {/* MAGIC DROPDOWN */}
             <div className="relative group">
               <div className="text-[14px] font-bold flex items-center justify-center w-full px-2 py-2 cursor-pointer hover:text-[#ffca3a]">
@@ -179,7 +179,7 @@ export default function AdminDashboard() {
             </div>
           </div>
           {/*RIGHT COLUMN*/}
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center">
             {/* LORCANA DROPDOWN */}
             <div className="relative group">
               <div className="text-[14px] font-bold flex justify-center items-center px-2 py-2 cursor-pointer hover:text-[#ffca3a]">

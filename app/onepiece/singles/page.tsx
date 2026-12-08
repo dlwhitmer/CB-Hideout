@@ -72,7 +72,7 @@ export default async function OnePieceProductsPage(props: {
   const totalPages = Math.ceil(data.total / data.pageSize);
   const currentGame = "onepiece";
   return (
-    <div className=" theme-onepiece game-background min-h-screen">
+    <div className=" theme-onepiece game-page min-h-screen">
       <div className="mx-auto max-w-[1600px] px-5 py-6">
         {/* PAGE HEADING */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[250px_minmax(0,1fr)]">
@@ -124,6 +124,12 @@ export default async function OnePieceProductsPage(props: {
                     className="product-links game-panel"
                   >
                     Riftbound
+                  </Link>
+                       <Link
+                    href="/cyberpunk/singles"
+                    className="product-links game-panel"
+                  >
+                   Cyberpunk
                   </Link>
                 </div>
               </div>
@@ -200,11 +206,11 @@ export default async function OnePieceProductsPage(props: {
               method="GET"
               className=" flex flex-col gap-2"
             >
-              <div className=" theme-onepiece game-page p-2 rounded-3xl mx-auto w-fit flex justify-center">
+              <div className=" theme-onepiece p-2 rounded-3xl mx-auto w-fit flex justify-center">
                 <img
                   src="/products/OnePiece/Logo's/OnePiece-Logo.webp"
                   alt="One Piece"
-                  className="w-60 h-auto"
+                  className="w-100 h-20"
                 />
               </div>
               <input
@@ -222,9 +228,8 @@ export default async function OnePieceProductsPage(props: {
                 Search
               </button>
             </form>
-
             {search && <RefreshButton />}
-            <p className="mb-4 text-sm game-page">
+            <p className="mb-4 text-sm">
               Showing {singles.length} cards
             </p>
             {/* FOUR-COLUMN PRODUCT GRID */}

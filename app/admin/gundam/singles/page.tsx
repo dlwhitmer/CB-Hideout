@@ -58,9 +58,13 @@ export default function GundamSinglesSearchPage() {
   }
 
   async function handleImport(card: SearchResult) {
-    setImportingId(card.cardNumber);
+    setImportingId(card.productId);
     setError("");
     setMessage("");
+    console.log("IMPORTING ID:", card.productId);
+    console.log("SET CODE BEING SENT:", card.setCode);
+    console.log("PRODUCT ID BEING SENT:", card.productId);
+    console.log("FULL CARD OBJECT:", card);
 
     try {
       const response = await fetch("/api/gundam/singles/import", {
@@ -160,7 +164,6 @@ export default function GundamSinglesSearchPage() {
                     className="h-full max-w-full object-contain"
                     onError={() => console.log("IMAGE FAILED:", card.imageUrl)}
                     onLoad={() => console.log("IMAGE LOADED:", card.imageUrl)}
-                    
                   />
                 ) : (
                   <span className="text-gray-500">No image available</span>
@@ -170,7 +173,7 @@ export default function GundamSinglesSearchPage() {
               <div className="space-y-3 p-4">
                 <h2 className="font-bold">{card.name}</h2>
 
-                <p className="text-sm text-gray-400">Card ID: {card.setCode}</p>
+                <p className="text-sm text-gray-400">Card ID: {card.cardNumber}</p>
 
                 <p className="text-sm text-gray-400">Set: {card.setName}</p>
 
@@ -180,7 +183,7 @@ export default function GundamSinglesSearchPage() {
                   disabled={importingId !== null}
                   className="w-full rounded-lg bg-green-700 px-4 py-2 font-semibold hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {importingId === card.cardNumber
+                  {importingId === card.productId
                     ? "Importing..."
                     : "Import Card"}
                 </button>

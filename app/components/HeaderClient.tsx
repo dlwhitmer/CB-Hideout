@@ -4,144 +4,233 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function HeaderClient() {
+type HeaderClientProps = {
+  userName: string | null;
+  cartCount: number;
+};
+
+export default function HeaderClient({
+  userName,
+  cartCount,
+}: HeaderClientProps) {
+  const handleLogout = async () => {
+    const response = await fetch("/api/auth/logout", {
+      method: "POST",
+    });
+
+    if (response.ok) {
+      window.location.href = "/login";
+    }
+  };
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [search, setSearch] = useState("");
-
   return (
-    <header className="relative w-full bg-black shadow-md z-100">
+    <header className=" theme-main relative w-full  border-[#114292] border-b-3 bg-[#082D50] shadow-md z-100">
       {/* Top Row: Logo + Search + Right Nav */}
-      <div className="max-w-7xl mx-auto flex items-start justify-between bg-black">
-        {/* Logo */}
-        <Link href="/" className="flex flex-col items-center">
-          <Image
-            src="/images/cardboard.webp"
-            alt="Site Logo"
-            width={1024}
-            height={1024}
-            className="h-25 pt-3 w-auto"
-            priority
-          />
-        </Link>
-
-        {/* Search Bar (desktop) */}
-        <div className="flex-1 px-6 hidden lg:block">
-          <input
-            type="text"
-            placeholder="Search cards, sets, or artists…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                window.location.href = `/search?q=${encodeURIComponent(search)}`;
-              }
-            }}
-            className="w-full mt-5 px-6 py-2 rounded-lg bg-white text-gray-900 shadow focus:outline-none"
-          />
-        </div>
-
-        {/* Right-side Nav */}
-        <nav className="hidden lg:flex items-center gap-6 text-white">
-          <Link href="/login" className="hover:text-blue-300">
-            Login
-          </Link>
-          <Link href="/admin-login" className="hover:text-blue-300 pr-10">
-            Admin
-          </Link>
-        </nav>
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className="lg:hidden text-white text-3xl p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          ☰
-        </button>
-      </div>
-
-      {/* Mobile Search Bar */}
-      <div className="px-4 pb-3 lg:hidden">
-        <input
-          type="text"
-          placeholder="Search cards…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              window.location.href = `/search?q=${encodeURIComponent(search)}`;
-            }
-          }}
-          className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 shadow focus:outline-none"
-        />
-      </div>
-      {/* SECOND ROW: Horizontal Navbar */}
-      <div className="hidden lg:block w-full bg-black/80 border-t  border-white/10">
-        <nav className="max-w-7xl mx-auto flex items-center gap-5 px-4 py-2 text-white font-medium overflow-visible whitespace-nowrap">
-          <div className="relative group inline-block ">
-            <Link
-              href="/about"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-            About Us
-            </Link>
+      <div className="max-w-7xl mx-auto grid grid-cols-3 items-start px-6 bg-[#082D50]">
+        {/* LEFT COLUMN: Page Links */}
+        {/*LEFT COLUMN*/}
+        <div className="grid grid-cols-3 justify-center gap-4">
+          {/* Your page links */}
+          <div className="flex flex-col gap-2">
+            <h1 className="flex justify-center text-[#87ceeb] text-base underline">
+              Shop
+            </h1>
+            <div className="">
+              <Link
+                href="/magic/singles"
+                className="flex justify-center text-[#fbf2c4] pb-2 text-sm"
+              >
+                {" "}
+                Single Cards
+              </Link>
+              <Link
+                href="/magic/singles"
+                className="flex justify-center text-[#fbf2c4] pb-2 text-sm"
+              >
+                Sealed Product
+              </Link>
+              <Link
+                href="/magic/singles"
+                className="flex justify-center text-[#fbf2c4] pb-2  text-sm"
+              >
+                Accessories
+              </Link>
+              <Link
+                href="/magic/singles"
+                className="flex justify-center text-[#fbf2c4] pb-2  text-sm"
+              >
+                Supplies
+              </Link>
+              <Link
+                href="/magic/singles"
+                className="flex justify-center text-[#fbf2c4] text-sm"
+              >
+                Collectables
+              </Link>
+            </div>
           </div>
-          <div className="relative group inline-block ">
+          <div className="flex flex-col text-[#87ceeb] underline gap-1 ">
+            <p>Account Info</p>
+            <Link
+              href="/profile/"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              My Account
+            </Link>
+            {userName ? (
+              <button
+                onClick={handleLogout}
+                className="flex justify-center text-[#fbf2c4] text-sm"
+              >
+                Log Out
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="flex justify-center text-[#fbf2c4] text-sm"
+              >
+                Log In
+              </Link>
+            )}
             <Link
               href="/magic/singles"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-            
-              Explore: Magic
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              My Orders
+            </Link>
+            <Link
+              href="/profile/components/wishlist"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              Wish List
+            </Link>
+            {/* <Link
+              href="/cart"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              My Cart
+            </Link> */}
+          </div>
+          <div className="flex flex-col gap-1 ">
+            <h1 className="flex justify-center text-[#87ceeb] text-base underline">
+              Contact Info
+            </h1>
+            <Link
+              href="/about"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              About Us
+            </Link>
+            <Link
+              href="/store-hours"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              Store Hours
+            </Link>
+            <Link
+              href="/admin-login"
+              className="flex justify-center text-[#fbf2c4] text-sm"
+            >
+              Admin Login
+            </Link>
+          </div>
+        </div>
+
+        {/* CENTER COLUMN: Logo */}
+        <div className="flex justify-center">
+          {/* Your logo */}
+          <Link href="/" className="flex justify-center pt-3">
+            <Image
+              src="/Branding/Logo/Cardboard Hideout Gaming Logo2.webp"
+              alt="Site Logo"
+              width={1024}
+              height={1024}
+              className="h-40 w-auto rounded-3xl"
+              priority
+            />
+          </Link>
+        </div>
+
+        {/* RIGHT COLUMN: Hamburger + Search */}
+        <div className="flex flex-col items-end gap-2 h-full">
+          {/* Hamburger Menu */}
+          <div>
+            <div>
+              <button
+                type="button"
+                className="lg:hidden text-[#fbf2c4] text-3xl p-2"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label="Toggle menu"
+              >
+                ☰
+              </button>
+            </div>
+          </div>
+
+          {/* Search Bar */}
+          <div className="hidden lg:block w-full">
+            <input
+              type="text"
+              placeholder="Search cards, sets, or artists…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  window.location.href = `/search?q=${encodeURIComponent(search)}`;
+                }
+              }}
+              className="w-full px-6 py-2 rounded-lg bg-white text-gray-900 shadow focus:outline-none"
+            />
+          </div>
+
+          <div>{/* Search bar */}</div>
+
+          <div className="mt-auto text-[#fbf2c4]">
+            <Link href="/cart" className="flex flex-col items-center">
+              <div className="relative">
+                <img
+                  src="/images/backgrounds/shopping-cart.webp"
+                  width={50}
+                  alt="Shopping Cart"
+                />
+
+                {cartCount > 0 && (
+                  <span
+                    className="absolute -top-2 -right-2
+          bg-red-600 text-white text-xs font-bold
+          rounded-full min-w-5 h-5 px-1
+          flex items-center justify-center"
+                  >
+                    {cartCount}
+                  </span>
+                )}
+              </div>
+
+              <p className="text-sm">My Cart</p>
             </Link>
           </div>
 
-          {/* OTHER LINKS — unchanged */}
-          <div className="relative group inline-block">
-            <div className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-              <Link
-                href="/gundam/singles"
-                className="block px-4 py-2 hover:bg-white/10"
-              >
-                Explore: Gundam
-              </Link>
-            </div>
+          {/* Mobile Search Bar */}
+          <div className="px-4 pb-3 lg:hidden">
+            <input
+              type="text"
+              placeholder="Search cards…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  window.location.href = `/search?q=${encodeURIComponent(search)}`;
+                }
+              }}
+              className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 shadow focus:outline-none"
+            />
           </div>
-          
-          <div className="relative group inline-block">
-            <div className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-              <Link
-                href="/lorcana/singles"
-                className="block px-4 py-2 hover:bg-white/10"
-              >
-                Explore: Lorcana
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative group inline-block">
-            <div className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-              <Link
-                href="/onepiece/singles"
-                className="block px-4 py-2 hover:bg-white/10"
-              >
-                Explore: One Piece
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative group inline-block">
-            <div className="flex items-center gap-1 hover:text-blue-300 cursor-pointer">
-              <Link
-                href="/riftbound/singles"
-                className="block px-4 py-2 hover:bg-white/10"
-              >
-                Explore: Riftbound
-              </Link>
-            </div>
-          </div>
-        </nav>
+        </div>
       </div>
+      <div className="flex flex-col mx-auto pt-4 items-center gap-2 px-6"></div>
+
       {mobileOpen && (
         <div className="lg:hidden bg-black border-t border-white/10 px-6 py-4">
           <div className=" mobile-menu-text">

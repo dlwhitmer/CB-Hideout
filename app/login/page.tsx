@@ -1,36 +1,36 @@
 "use client";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get("redirect") || "/";
 
   async function handleLogin() {
-    const res = await fetch("/api/auth/login-user", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    console.log("Status:", res.status, "Redirected:", res.redirected);
+  const res = await fetch("/api/auth/login-user", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
 
-    // If the server redirected, follow it
-    if (res.redirected) {
-      window.location.href = res.url;
-      return;
-    }
+  const data = await res.json();
 
-    // If login failed, show error
-    const data = await res;
-    console.log(data);
+  if (res.ok && data.success) {
+    window.location.href = redirectTo;
+    return;
   }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-black text-white">
-      <div className="w-[250p] max-w-md bg-gray-900 p-8 rounded-lg shadow-lg">
-        <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
+  // console.log(data);
+}
 
-        <div className="flex flex-col gap-4">
+  return (
+    <div className="min-h-screen flex pt-5 justify-center bg-gray-400 text-white">
+      <div className="w-[250p] bg-[#000080] rounded-lg max-h-fit shadow-lg">        <h1 className="text-2xl font-bold mb-2 text-center">Login</h1>
+
+        <div className="flex flex-col gap-1">
           <input
             className="p-2 bg-gray-800 border border-gray-700 rounded"
             placeholder="Username"
@@ -53,7 +53,7 @@ export default function LoginPage() {
         </div>
 
         <div className="mt-4 text-center">
-          <p className="text-gray-400">
+          <p className="text-white text-sm ">
             Don’t have an account?{" "}
             <a href="/register" className="text-blue-400 hover:underline">
               Create one here

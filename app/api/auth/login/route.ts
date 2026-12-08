@@ -42,10 +42,10 @@ export async function POST(request: Request) {
     path: "/",
   });
 
-  response.cookies.set("userId", user.id.toString(), {
-    httpOnly: true,
-    path: "/",
-  });
+  // response.cookies.set("userId", user.id.toString(), {
+  //   httpOnly: true,
+  //   path: "/",
+  // });
 
   // ⭐ NEW COOKIE (this is the one you need)
   response.cookies.set("admin_username", user.username, {

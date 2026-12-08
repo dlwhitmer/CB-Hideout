@@ -28,18 +28,19 @@ export async function POST(request: Request) {
   }
 
   // 3. Create redirect response
-  const response = NextResponse.redirect(new URL("/", request.url));
+  // 3. Create success response
+const response = NextResponse.json({ success: true });
 
-  // 4. Set cookie
-  response.cookies.set("userId", u.id.toString(), {
-    httpOnly: true,
-    path: "/",
-  });
+// 4. Set cookie
+response.cookies.set("userId", u.id.toString(), {
+  httpOnly: true,
+  path: "/",
+});
 
-  response.cookies.set("role", "user", {
-    httpOnly: true,
-    path: "/",
-  });
+response.cookies.set("role", "user", {
+  httpOnly: true,
+  path: "/",
+});
 
-  return response;
+return response;
 }

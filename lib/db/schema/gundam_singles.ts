@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, real, text, integer } from "drizzle-orm/sqlite-core";
 import { InferSelectModel, InferInsertModel } from "drizzle-orm";
 
 export const gundamSingles = sqliteTable("gundam_singles", {
@@ -11,10 +11,10 @@ export const gundamSingles = sqliteTable("gundam_singles", {
   rarity: text("rarity").notNull(),
   cardType: text("card_type").notNull(),
   color: text("color").notNull(),
-  level: text("level").notNull(),
-  cost: text("cost").notNull(),
-  ap: text("ap").notNull(),
-  hp: text("hp").notNull(),
+  level: integer("level").notNull(),
+  cost: integer("cost").notNull(),
+  ap: integer("ap").notNull(),
+  hp: integer("hp").notNull(),
   zone: text("zone").notNull(),
   link:text("link"),
   linkRefs: text("link_refs", { mode: "json" }).notNull(),
@@ -25,7 +25,7 @@ export const gundamSingles = sqliteTable("gundam_singles", {
   imageUrl: text("image_url").notNull(),
   condition: text("condition"),
   quantity: integer("quantity").default(1),
-  ourPrice: integer("our_price").notNull(),
+  ourPrice: real("our_price").notNull(),
 });
 
 export type SelectGundamSingle = InferSelectModel<typeof gundamSingles>;

@@ -5,12 +5,14 @@ export default function RegisterPage() {
   const [form, setForm] = useState({
     username: "",
     password: "",
-    name: "",
+    firstName: "",
+    lastName: "",
     address: "",
     po_box: "",
     city: "",
     state: "",
     zipcode: "",
+    e_mail:"",
   });
 
   type FormField = keyof typeof form;
@@ -55,8 +57,13 @@ export default function RegisterPage() {
 
       <input
         className="w-[445px] p-2 m-1 bg-gray-900 border border-gray-700 rounded-md text-white placeholder-white"
-        placeholder="Full Name"
-        onChange={(e) => update("name", e.target.value)}
+        placeholder="First Name"
+        onChange={(e) => update("firstName", e.target.value)}
+      ></input>
+      <input
+        className="w-[445px] p-2 m-1 bg-gray-900 border border-gray-700 rounded-md text-white placeholder-white"
+        placeholder="Last Name"
+        onChange={(e) => update("lastName", e.target.value)}
       ></input>
       <div className="flex gap-2">
       <input
@@ -82,11 +89,18 @@ export default function RegisterPage() {
         onChange={(e) => update("state", e.target.value)}
       />
       </div>
+      <div>
       <input
-        className="w-1/8 p-2 m-1 bg-gray-900 border border-gray-700 rounded-md text-white placeholder-white"
+        className="w-[140px] p-2 m-1 bg-gray-900 border border-gray-700 rounded-md text-white placeholder-white"
         placeholder="Zip Code"
         onChange={(e) => update("zipcode", e.target.value)}
       />
+      <input
+        className="w-[300px] p-2 m-1 bg-gray-900 border border-gray-700 rounded-md text-white placeholder-white"
+        placeholder="E-Mail"
+        onChange={(e) => update("e_mail", e.target.value)}
+      />
+      </div>
 
       <button
         onClick={handleRegister}
