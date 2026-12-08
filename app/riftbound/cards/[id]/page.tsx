@@ -3,6 +3,7 @@ import { db } from "../../../../lib/db/db";
 import { eq } from "drizzle-orm";
 import { riftBoundCards } from "../../../../lib/db/schema";
 import RiftBoundCardDisplayPage from "../../../components/riftbound/cards/detail/riftbounddisplaypage";
+
 export default async function RiftBoundCardsDetailPage({
   params,
 }: DetailPageParams) {
