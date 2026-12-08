@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     }
 
     await db.insert(onePieceSingles).values({
-      inventoryPrice: Number(selectedCard.inventoryPrice ?? 0),
+      inventoryPrice: Number(selectedCard.inventory_price ?? 0),
       marketPrice: Number(selectedCard.market_price ?? 0),
       cardName: selectedCard.card_name,
       setName: selectedCard.set_name ?? selectedCard.optcg_don_name ?? "DON!!",
