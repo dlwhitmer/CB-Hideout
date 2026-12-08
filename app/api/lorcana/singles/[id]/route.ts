@@ -50,10 +50,7 @@ export async function PUT(
         ? null
         : Number(body.ourPrice);
 
-    if (
-      ourPrice !== null &&
-      (!Number.isFinite(ourPrice) || ourPrice < 0)
-    ) {
+    if (ourPrice !== null && (!Number.isFinite(ourPrice) || ourPrice < 0)) {
       return Response.json(
         { error: "Please enter a valid price." },
         { status: 400 },
