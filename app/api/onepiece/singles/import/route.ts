@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     if (!cardSetId || !cardImageId) {
       return NextResponse.json(
         { success: false, error: "Card ID and image ID are required." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -39,8 +39,7 @@ export async function POST(request: Request) {
 
       selectedCard = cards.find(
         (card: any) =>
-          card.card_set_id === cardSetId &&
-          card.card_image_id === cardImageId
+          card.card_set_id === cardSetId && card.card_image_id === cardImageId,
       );
 
       if (selectedCard) break;
@@ -49,7 +48,7 @@ export async function POST(request: Request) {
     if (!selectedCard) {
       return NextResponse.json(
         { success: false, error: "That card printing could not be found." },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -62,34 +61,27 @@ export async function POST(request: Request) {
     if (existing.length > 0) {
       return NextResponse.json(
         { success: false, error: "This card printing is already imported." },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
     await db.insert(onePieceSingles).values({
-      inventoryPrice: Number(selectedCard.inventory_price ?? 0),
+      inventoryPrice: Number(selectedCard.inventoryPrice ?? 0),
       marketPrice: Number(selectedCard.market_price ?? 0),
       cardName: selectedCard.card_name,
-      setName:
-        selectedCard.set_name ?? selectedCard.optcg_don_name ?? "DON!!",
+      setName: selectedCard.set_name ?? selectedCard.optcg_don_name ?? "DON!!",
       cardText: selectedCard.card_text ?? "",
       setId: selectedCard.set_id ?? "",
       rarity: selectedCard.rarity ?? "",
       cardSetId: selectedCard.card_set_id,
       cardColor: selectedCard.card_color ?? "",
       cardType: selectedCard.card_type ?? "",
+      cardCost: selectedCard.card_cost ?? "",
+      cardPower: selectedCard.card_power ?? "",
       life:
         selectedCard.life == null || selectedCard.life === ""
           ? null
           : Number(selectedCard.life),
-      cardCost:
-        selectedCard.card_cost == null || selectedCard.card_cost === ""
-          ? null
-          : Number(selectedCard.card_cost),
-      cardPower:
-        selectedCard.card_power == null || selectedCard.card_power === ""
-          ? null
-          : Number(selectedCard.card_power),
       subTypes: selectedCard.sub_types ?? "",
       counterAmount:
         selectedCard.counter_amount == null ||
@@ -114,7 +106,7 @@ export async function POST(request: Request) {
         success: false,
         error: error instanceof Error ? error.message : "Import failed.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
