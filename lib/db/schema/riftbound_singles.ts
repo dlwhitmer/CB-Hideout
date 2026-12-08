@@ -1,4 +1,4 @@
-import { sqliteTable, integer, text } from "drizzle-orm/sqlite-core";
+import { sqliteTable, integer, real, text } from "drizzle-orm/sqlite-core";
 import { InferSelectModel, InferInsertModel } from "drizzle-orm";
 
 export const riftboundSingles = sqliteTable("riftbound_singles", {
@@ -41,6 +41,7 @@ export const riftboundSingles = sqliteTable("riftbound_singles", {
   over: integer("over").notNull(), // boolean → 0/1
   quantity: integer("quantity").default(0), 
   condition:text("condition"),
+  ourPrice:real("our-price")
 
 });
 
